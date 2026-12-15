@@ -24,9 +24,9 @@ export const MILESTONES: TimelineMilestone[] = [
     type: 'education',
     description:
       'Began an Integrated M.Sc. in Decision and Computing Sciences, building a foundation across statistics, computing, and applied ML.',
-    impact: 'CGPA 8.01 through the 5th semester.',
+    impact: 'CGPA 8.18 through the 6th semester.',
     skills: ['Statistics', 'Python', 'Data Structures', 'ML Foundations'],
-    achievements: ['CGPA 8.01 (through semester 5)'],
+    achievements: ['CGPA 8.18 (through semester 6)'],
     order: 2,
   },
   {
@@ -199,16 +199,17 @@ export const MILESTONES: TimelineMilestone[] = [
   },
   {
     id: 'profitstory-intern',
-    title: 'AI & ML Intern',
-    date: 'Jun 2026 – Present',
-    company: 'profitstory.ai',
-    role: 'AI & ML Intern',
+    title: 'AI/ML Intern — Melody Wings (nonprofit tutoring platform)',
+    date: 'May 2026 – Nov 2026',
+    company: 'ProfitStory.ai',
+    role: 'AI/ML Intern',
     type: 'work',
     description:
-      'Building end-to-end AI-powered features at profitstory.ai — from designing intelligent backend pipelines to shipping polished React interfaces that drive business decisions.',
-    impact: 'Shipping production AI features that directly impact revenue insights for users.',
-    skills: ['React', 'TypeScript', 'Python', 'AI/ML', 'Full Stack', 'LLM Integration'],
-    achievements: ['End-to-end AI feature development', 'Production-grade full-stack delivery'],
+      'Built backend features for Melody Wings, a nonprofit tutoring platform (web + Android), with FastAPI, MongoDB and Next.js, shipped to Google Cloud Run through a GitHub Actions + Cloud Build pipeline. Merged a standalone AI audio-safety service into the main backend as a scalable Cloud Run worker and exposed 24 secured admin APIs backed by 68 tests.',
+    impact:
+      'Raised safety-detection recall from 40% to 100% at 0% false positives on a 130-scenario evaluation harness, and cut analysis of a 100k-word transcript from 7.5 s to 1.3 s. Response caching removed 70% of database queries on reference endpoints.',
+    skills: ['FastAPI', 'MongoDB', 'Google Cloud Run', 'Whisper', 'Gemini API', 'pytest', 'CI/CD'],
+    achievements: ['Recall 40% → 100%, 0% false positives', '3,000+ test pytest suite (RBAC, JWT, PII encryption)', 'Fixed a production Stripe checkout failure'],
     order: 15,
   },
 ];
