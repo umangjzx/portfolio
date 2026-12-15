@@ -7,7 +7,7 @@ export const PROFILE = {
   roles: ['AI & ML Engineer', 'Data Scientist', 'ML Researcher'],
   tagline: 'I turn messy data into intelligent products.',
   oneLiner:
-    'AI/ML engineer with 6 months of industry experience shipping on Google Cloud — safety-detection pipelines, clinical AI, fintech models and civic platforms, from the model to the interface.',
+    'I build AI systems that hold up in production: LLM and RAG pipelines, evaluation harnesses, and the FastAPI, cloud and React layers around them. Most recently six months at ProfitStory.ai, taking a safety-detection pipeline from 40% to 100% recall.',
   location: 'Coimbatore, India',
   availability: 'Open to AI/ML roles & internships',
   email: 'umang2468jaiswal@gmail.com',
@@ -26,19 +26,15 @@ export const PROFILE = {
 /** Narrative blocks for the About section storytelling. */
 export const STORY = {
   journey: {
-    title: 'The Journey',
-    body: 'I started in statistics and computing, then kept following the same thread: take something messy and real — clinical handoffs, market data, civic complaints — and turn it into a product that makes a decision easier. Fourteen projects, four hackathon placings, two papers and a production internship later, that thread has only gotten stronger.',
+    title: 'Where I come from',
+    body: 'I study Decision and Computing Sciences at Coimbatore Institute of Technology, an integrated M.Sc. that sits between statistics, optimisation and computing. The thread through everything I build is the same: take something messy and real (clinical handoffs, market data, civic complaints, tutoring-session audio) and turn it into a product that makes a decision easier.',
+  },
+  now: {
+    title: 'Where I’m going',
+    body: 'Six months of production work at ProfitStory.ai pulled me toward the part of ML that happens after the notebook: LLM engineering, RAG, evaluation, automation and MLOps. Shipping a Cloud Run worker, writing the 130-scenario harness that exposed eight scoring defects, keeping a 3,000-test suite green. That is the work I want to keep doing.',
   },
   strengths: {
-    title: 'Strengths',
-    body: 'I work the full stack of intelligence: data engineering, modelling, and the interface people actually touch. I am comfortable orchestrating LLM agents, blending ensembles for forecasting, and shipping the React dashboard on top.',
-  },
-  philosophy: {
-    title: 'Philosophy',
-    body: 'A model is only as good as the decision it changes. I optimize for the metric that matters to a human — a faster handoff, a quantified $139K of churn, a routed complaint — not for leaderboard accuracy.',
-  },
-  impact: {
-    title: 'Impact',
-    body: 'Real-time SBAR reports for clinicians, 75–85% complaint classification for a city, a $139K revenue-at-risk insight for a business. I build things that ship and get used.',
+    title: 'How I work',
+    body: 'Measure first. A model is only as good as the decision it changes, so I start with an evaluation set and a metric a person actually cares about, then build the simplest system that moves it, and the tests that keep it moved.',
   },
 } as const;

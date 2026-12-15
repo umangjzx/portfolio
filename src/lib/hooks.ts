@@ -1,41 +1,47 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-export type Theme = 'light' | 'dark';
+const THEME_KEY = 'theme';
 
-const STORAGE_KEY = 'theme';
+export const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-function initialTheme(): Theme {
-  if (typeof document === 'undefined') return 'light';
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-}
-
-/** Light/dark theme persisted to localStorage. The initial class is set by an inline script in index.html to avoid a flash. */
+/**
+ * Light/dark theme. The initial class is set by an inline script in index.html (no flash),
+ * so rendering never depends on the theme: icons swap with `dark:` classes. That keeps the
+ * prerendered HTML and the hydrated client identical.
+ */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(initialTheme);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0e0d12' : '#f6f3ee');
-  }, [theme]);
-
-  const toggle = useCallback(() => {
-    setTheme((t) => {
-      const next = t === 'dark' ? 'light' : 'dark';
+  const toggle = useCallback((x?: number, y?: number) => {
+    const root = document.documentElement;
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    const apply = () => {
+      root.classList.toggle('dark', next === 'dark');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0e0d12' : '#f6f3ee');
       try {
-        localStorage.setItem(STORAGE_KEY, next);
+        localStorage.setItem(THEME_KEY, next);
       } catch {
-        /* storage unavailable */
+        /* storage unavailable (private mode) */
       }
-      return next;
-    });
-  }, []);
+    };
+    if (!document.startViewTransition || prefersReducedMotion()) return apply();
 
-  return { theme, toggle };
+    const cx = x ?? window.innerWidth / 2;
+    const cy = y ?? window.innerHeight / 2;
+    const r = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+    const t = document.startViewTransition(apply);
+    t.ready
+      .then(() =>
+        root.animate(
+          { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${r}px at ${cx}px ${cy}px)`] },
+          { duration: 550, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' },
+        ),
+      )
+      .catch(() => {});
+  }, []);
+  return { toggle };
 }
 
-/** Adds the `in` class to the element once it scrolls into view. */
+/** Adds the `in` class once the element scrolls into view. */
 export function useReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useEffect(() => {
@@ -52,7 +58,7 @@ export function useReveal<T extends HTMLElement>() {
           io.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -75,14 +81,13 @@ export function useActiveSection(ids: string[]) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
-      // At the very bottom, the last section wins even if it is short.
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = list[list.length - 1];
       setActive(current);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    update();
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
@@ -92,6 +97,58 @@ export function useActiveSection(ids: string[]) {
     };
   }, [key]);
   return active;
+}
+
+/** Pulls an element a few pixels toward the pointer (fine pointers only, motion allowed). */
+export function useMagnetic<T extends HTMLElement>(strength = 0.25) {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion() || !window.matchMedia?.('(pointer: fine)').matches) return;
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      el.style.transform = `translate(${dx * strength}px, ${dy * strength}px)`;
+    };
+    const leave = () => {
+      el.style.transform = '';
+    };
+    el.style.transition = 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)';
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerleave', leave);
+    return () => {
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerleave', leave);
+    };
+  }, [strength]);
+  return ref;
+}
+
+/* ── Deep-linkable case studies: #project/<id> ── */
+const subscribeHash = (cb: () => void) => {
+  window.addEventListener('hashchange', cb);
+  window.addEventListener('popstate', cb);
+  return () => {
+    window.removeEventListener('hashchange', cb);
+    window.removeEventListener('popstate', cb);
+  };
+};
+
+export function useProjectHash(): string | null {
+  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => '');
+  const m = hash.match(/^#project\/([\w-]+)$/);
+  return m ? m[1] : null;
+}
+
+export function openProject(id: string) {
+  window.location.hash = `project/${id}`;
+}
+
+export function closeProject() {
+  if (!window.location.hash.startsWith('#project/')) return;
+  history.replaceState(history.state, '', window.location.pathname + window.location.search);
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
 }
 
 /** Copy text to the clipboard; resolves true on success. */

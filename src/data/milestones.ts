@@ -18,7 +18,7 @@ export const MILESTONES: TimelineMilestone[] = [
   {
     id: 'education-start',
     title: 'Integrated M.Sc. — Decision & Computing Sciences',
-    date: '2023',
+    date: '2023 – 2028',
     company: 'Coimbatore Institute of Technology',
     role: 'Student',
     type: 'education',

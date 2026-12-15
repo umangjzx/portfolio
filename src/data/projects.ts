@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['Python', 'FastAPI', 'React', 'LangGraph', 'HuggingFace', 'SQLite', 'WebSocket'],
     thumbnailUrl: '/assets/projects/medrelay.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/MedRealy',
     screenshots: [],
   },
   {
@@ -101,7 +101,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['Python', 'PostgreSQL', 'Machine Learning', 'Bootstrap', 'HTML', 'CSS'],
     thumbnailUrl: '/assets/projects/civicpulse.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/civicpulse',
     screenshots: [],
   },
   {
@@ -136,7 +136,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['Python', 'XGBoost', 'LSTM', 'yFinance', 'Scikit-learn'],
     thumbnailUrl: '/assets/projects/stock-prediction.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Stock-Prediction-Dashboard-AI',
     screenshots: [],
   },
   {
@@ -167,7 +167,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Time-aware splits are non-negotiable for honest time-series metrics.'],
     techStack: ['Python', 'Streamlit', 'LightGBM', 'XGBoost', 'CatBoost'],
     thumbnailUrl: '/assets/projects/solar-irradiance.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Hybrid-ML-Pipeline-for-Solar-Irradiance-rediction',
     screenshots: [],
   },
   {
@@ -198,7 +198,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Personalization plus measurement is what makes a therapy tool credible.'],
     techStack: ['Python', 'Flask', 'SQLite', 'GenAI'],
     thumbnailUrl: '/assets/projects/cognisync.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Cognisync-Neurorehabilitaion',
     screenshots: [],
   },
   {
@@ -229,7 +229,7 @@ export const PROJECTS: Project[] = [
     lessons: ['On-device inference earns trust for anything that watches behavior.'],
     techStack: ['Python', 'PyTorch', 'FastAPI', 'Chrome Extension', 'SQLite'],
     thumbnailUrl: '/assets/projects/pews.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Procrastination-Early-Warning-System-PEWS-',
     screenshots: [],
   },
   {
@@ -285,7 +285,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Loading a pre-trained model keeps inference instant and cheap.'],
     techStack: ['Python', 'Flask', 'Scikit-learn', 'Tailwind CSS', 'JavaScript'],
     thumbnailUrl: '/assets/projects/disease-prediction.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Disease-Prediction-and-Recommendation-System',
     screenshots: [],
   },
   {
@@ -314,7 +314,7 @@ export const PROJECTS: Project[] = [
     lessons: ['A single quantified number ($139K) changes the conversation with stakeholders.'],
     techStack: ['Power BI', 'DAX', 'Data Analytics'],
     thumbnailUrl: '/assets/projects/telecom-churn.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Telecom-Customer-Churn-Analysis-Dashboard-Power-BI',
     screenshots: [],
   },
   {
@@ -344,7 +344,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Handling class imbalance correctly mattered more than squeezing model accuracy.'],
     techStack: ['Python', 'XGBoost', 'Scikit-learn', 'SMOTE'],
     thumbnailUrl: '/assets/projects/loan-risk.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Lending-Club-Loan-Prediction',
     screenshots: [],
   },
   {
@@ -372,7 +372,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Synchronized slicers turn a static report into an exploratory tool.'],
     techStack: ['Power BI', 'DAX', 'HR Analytics'],
     thumbnailUrl: '/assets/projects/hr-analytics.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Job-Change-Prediction-HR-Analytics-Dashboard---Power-bi',
     screenshots: [],
   },
   {
@@ -400,7 +400,7 @@ export const PROJECTS: Project[] = [
     lessons: ['A professional web presence immediately builds trust with new customers.'],
     techStack: ['HTML', 'CSS', 'JavaScript'],
     thumbnailUrl: '/assets/projects/ich.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/ichwebsite',
     liveUrl: 'https://ich-chi.vercel.app',
     screenshots: [],
   },
@@ -429,7 +429,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Clear messaging and clean design outperform flashy complexity for business sites.'],
     techStack: ['HTML', 'CSS', 'JavaScript'],
     thumbnailUrl: '/assets/projects/tcl.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Tcl-Website',
     liveUrl: 'https://tcl-ecru.vercel.app',
     screenshots: [],
   },
