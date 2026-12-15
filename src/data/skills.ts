@@ -41,3 +41,13 @@ export const SKILLS: SkillPlanet[] = [
   // ── Analytics & BI ──
   { id: 'powerbi', name: 'Power BI', proficiency: 80, orbitRadius: 12, orbitSpeed: 19, color: '#F2C811', cluster: 'analytics', years: 2, tools: ['DAX', 'Power Query'], projects: ['telecom-churn', 'hr-analytics'] },
 ];
+
+/** Skill groups as listed on the resume (source of truth for the Skills section). */
+export const SKILL_GROUPS: { label: string; items: string[]; core?: string[] }[] = [
+  { label: 'AI / ML & GenAI', items: ['Gemini API', 'LangGraph', 'Multi-agent systems', 'RAG', 'Whisper', 'HuggingFace Transformers', 'Scikit-learn', 'TensorFlow', 'XGBoost', 'LSTM', 'spaCy'], core: ['LangGraph', 'RAG', 'Gemini API', 'XGBoost'] },
+  { label: 'Backend & Web', items: ['FastAPI', 'Flask', 'REST APIs', 'WebSockets', 'JWT / RBAC auth', 'Stripe', 'Next.js', 'React'], core: ['FastAPI', 'React'] },
+  { label: 'Cloud & Databases', items: ['Cloud Run', 'Cloud Tasks', 'Cloud Build', 'Cloud Storage', 'BigQuery', 'MongoDB', 'PostgreSQL', 'SQLite', 'Firebase'], core: ['Cloud Run', 'MongoDB'] },
+  { label: 'Languages', items: ['Python', 'C++', 'SQL', 'JavaScript', 'TypeScript', 'R', 'Bash'], core: ['Python', 'SQL'] },
+  { label: 'Tools', items: ['Git', 'GitHub Actions', 'Docker', 'pytest', 'Sentry', 'Linux', 'Power BI'], core: ['pytest', 'GitHub Actions'] },
+  { label: 'CS Fundamentals', items: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'] },
+];

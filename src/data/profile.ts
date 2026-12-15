@@ -7,18 +7,19 @@ export const PROFILE = {
   roles: ['AI & ML Engineer', 'Data Scientist', 'ML Researcher'],
   tagline: 'I turn messy data into intelligent products.',
   oneLiner:
-    'AI & ML Intern at profitstory.ai — shipping clinical AI, fintech models, and civic platforms from the model to the interface.',
+    'AI/ML engineer with 6 months of industry experience shipping on Google Cloud — safety-detection pipelines, clinical AI, fintech models and civic platforms, from the model to the interface.',
   location: 'Coimbatore, India',
-  availability: 'AI & ML Intern @ profitstory.ai',
+  availability: 'Open to AI/ML roles & internships',
   email: 'umang2468jaiswal@gmail.com',
   phone: '+918098468572',
+  whatsapp: 'https://wa.me/918098468572?text=' + encodeURIComponent('Hi Umang, I came across your portfolio and would like to connect.'),
   github: 'https://github.com/umangjzx',
   githubUser: 'umangjzx',
   linkedin: 'https://www.linkedin.com/in/umang-jaiswal-n',
   instagram: 'https://www.instagram.com/umangjaiswal16._/',
   instagramUser: 'umangjaiswal16._',
   calendly: 'https://calendly.com/71762333052-cit/30min',
-  resumeUrl: 'https://drive.google.com/uc?export=download&id=1UWWzbf0Jszy7K_RiiadRthrOlgEvh7vR',
+  resumeUrl: '/Umang_Jaiswal_Resume.pdf',
   photoUrl: '/profile.jpg',
 } as const;
 
@@ -26,7 +27,7 @@ export const PROFILE = {
 export const STORY = {
   journey: {
     title: 'The Journey',
-    body: 'I started in statistics and computing, then kept following the same thread: take something messy and real — clinical handoffs, market data, civic complaints — and turn it into a product that makes a decision easier. Eleven projects, four hackathon podiums, and two papers later, that thread has only gotten stronger.',
+    body: 'I started in statistics and computing, then kept following the same thread: take something messy and real — clinical handoffs, market data, civic complaints — and turn it into a product that makes a decision easier. Fourteen projects, four hackathon placings, two papers and a production internship later, that thread has only gotten stronger.',
   },
   strengths: {
     title: 'Strengths',

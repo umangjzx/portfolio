@@ -2,6 +2,39 @@ import type { Project } from '../types';
 
 export const PROJECTS: Project[] = [
   {
+    id: 'melody-wings',
+    title: 'Melody Wings',
+    tagline: 'AI audio-safety pipeline for a nonprofit tutoring platform',
+    category: 'Industry · ProfitStory.ai',
+    year: '2026',
+    featured: true,
+    accent: ['#4b45c9', '#10B981'],
+    description:
+      'Backend and AI safety work for Melody Wings, a nonprofit tutoring platform (web + Android), built during my AI/ML internship at ProfitStory.ai.',
+    problem:
+      'Live tutoring sessions with young learners need automated safety review, but the detection service ran standalone, missed most risky scenarios (40% recall) and was slow on long transcripts.',
+    solution:
+      'Merged the audio-safety service into the main FastAPI backend as a scalable Cloud Run worker (Cloud Tasks, Cloud Storage), moved vector search to MongoDB, built a 130-scenario labelled evaluation harness and fixed 8 scoring defects in the Whisper → transformer → Gemini pipeline.',
+    architecture: [
+      'FastAPI + MongoDB backend, Next.js front end',
+      'Cloud Run worker fed by Cloud Tasks and Cloud Storage',
+      'Whisper transcription → transformer classifier → Gemini summaries',
+      'GitHub Actions + Cloud Build CI/CD, 3,000+ pytest tests',
+    ],
+    impact:
+      'Recall rose from 40% to 100% at 0% false positives, and a 100k-word transcript now takes 1.3 s instead of 7.5 s.',
+    metrics: [
+      { label: 'Recall (was 40%)', value: '100%' },
+      { label: 'False positives', value: '0%' },
+      { label: '100k-word analysis (was 7.5 s)', value: '1.3 s' },
+      { label: 'Fewer DB queries', value: '70%' },
+    ],
+    techStack: ['FastAPI', 'MongoDB', 'Next.js', 'Cloud Run', 'Whisper', 'Gemini API', 'pytest'],
+    thumbnailUrl: '',
+    githubUrl: '',
+    screenshots: [],
+  },
+  {
     id: 'medrelay',
     title: 'MedRelay',
     tagline: 'AI clinical handoff platform — voice to structured SBAR',

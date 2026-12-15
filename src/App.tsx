@@ -1,6 +1,6 @@
 import { useTheme } from './lib/hooks';
-import { CommandPalette, Footer, Header } from './components/Chrome';
-import { Contact, Experience, Hero, Services, Skills, Work } from './components/Sections';
+import { CommandPalette, Footer, Header, WhatsAppFab } from './components/Chrome';
+import { About, Contact, Experience, Hero, Recognition, Skills, Work } from './components/Sections';
 
 export default function App() {
   const { theme, toggle } = useTheme();
@@ -13,13 +13,15 @@ export default function App() {
       <main>
         <Hero />
         <Work />
-        <Services />
+        <About />
         <Experience />
+        <Recognition />
         <Skills />
         <Contact />
       </main>
       <Footer />
       <CommandPalette onToggleTheme={toggle} />
+      <WhatsAppFab />
     </>
   );
 }
