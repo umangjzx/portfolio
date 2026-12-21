@@ -546,6 +546,37 @@ export const PROJECTS: Project[] = [
     screenshots: [],
   },
   {
+    id: 'migrantvoice',
+    title: 'MigrantVoice',
+    tagline: 'Multilingual grievance routing that hands off to a person when unsure',
+    category: 'NLP / Social Impact',
+    year: '2026',
+    accent: ['#8583d0', '#F59E0B'],
+    description:
+      'Multilingual assistant that lets migrant workers describe a grievance in English, Hindi, Bengali, Odia, Marathi, Tamil or Telugu and routes it to the right service domain: language identification, optional translation, and domain classification.',
+    problem:
+      'The classifiers scored 98-100% on the provided split, but all 32 sentence templates appear in train, dev and test, so they were memorising templates, not learning the task.',
+    solution:
+      'Measured it by holding out whole templates (accuracy fell to about 17%, chance is 12.5%), then added a zero-shot router using a free multilingual encoder against the domain descriptions. A calibrated confidence margin sends uncertain messages to a person, and romanised text is always handed off.',
+    architecture: [
+      'Script-based language ID (100% on unseen templates)',
+      'Zero-shot multilingual-e5 router with a calibrated confidence threshold',
+      'FastAPI /route returning the domain or "human", with a sha256-checked model file',
+      '9 tests, CI, Dockerfile; evaluation script reproduces every number',
+    ],
+    impact: 'The router sends about 61% of messages on at roughly 83% accuracy and hands the rest to a person. It is synthetic-data only and was weak on a tiny hand-written probe, so it is documented as triage, not a decision maker.',
+    metrics: [
+      { label: 'Supervised accuracy on unseen templates', value: '17%' },
+      { label: 'Zero-shot accuracy, native script', value: '72%' },
+      { label: 'Tests', value: '9' },
+    ],
+    lessons: ['A perfect score on templated data measures memorisation.', 'A system that knows when to ask a human is safer than a more accurate one that does not.'],
+    techStack: ['Python', 'FastAPI', 'Scikit-learn', 'Sentence Transformers', 'NLP', 'pytest'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/migrantvoice',
+    screenshots: [],
+  },
+  {
     id: 'bias-detection',
     title: 'Bias Detection in Text',
     tagline: 'Explainable bias classifier with a verified rewrite agent',
