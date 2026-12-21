@@ -16,22 +16,22 @@ function Frame({ label, note, children }: { label: string; note?: string; childr
   );
 }
 
-function Bar({ label, before, after, max, unit, lowerIsBetter }: { label: string; before: number; after: number; max: number; unit: string; lowerIsBetter?: boolean }) {
+function Bar({ label, before, after, max, unit, lowerIsBetter, beforeLabel = 'Before', afterLabel = 'After', hint }: { hint?: string; label: string; before: number; after: number; max: number; unit: string; lowerIsBetter?: boolean; beforeLabel?: string; afterLabel?: string }) {
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-medium">{label}</span>
-        <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-muted">{lowerIsBetter ? '↓ better' : '↑ better'}</span>
+        <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-muted">{hint ?? (lowerIsBetter ? '↓ better' : '↑ better')}</span>
       </div>
       {[
-        { k: 'Before', v: before, cls: 'bg-line' },
-        { k: 'After', v: after, cls: 'bg-accent' },
+        { k: beforeLabel, v: before, cls: 'bg-line', hi: false },
+        { k: afterLabel, v: after, cls: 'bg-accent', hi: true },
       ].map((r) => (
         <div key={r.k} className="flex items-center gap-3">
-          <span className="w-12 font-mono text-[11px] text-muted">{r.k}</span>
+          <span className="w-24 shrink-0 font-mono text-[11px] text-muted">{r.k}</span>
           <div className="h-7 flex-1 rounded-md bg-surface">
             <div className={`flex h-full items-center justify-end rounded-md px-2 ${r.cls}`} style={{ width: `${Math.max((r.v / max) * 100, 24)}%` }}>
-              <span className={`whitespace-nowrap font-mono text-xs font-medium ${r.k === 'After' ? 'text-accent-fg' : 'text-fg'}`}>{r.v}{unit}</span>
+              <span className={`whitespace-nowrap font-mono text-xs font-medium ${r.hi ? 'text-accent-fg' : 'text-fg'}`}>{r.v}{unit}</span>
             </div>
           </div>
         </div>
@@ -98,26 +98,6 @@ function CivicPulse() {
         ))}
       </ul>
       <p className="mt-4 font-mono text-xs text-muted">Category + priority predicted at 75–85% accuracy</p>
-    </Frame>
-  );
-}
-
-function Equity() {
-  const n = 48;
-  const actual = Array.from({ length: n }, (_, i) => 60 + Math.sin(i / 4) * 14 + Math.sin(i / 1.7) * 6 + i * 0.6);
-  const pred = actual.map((v, i) => v + Math.sin(i / 2.3) * 4);
-  const pts = (arr: number[]) => arr.map((v, i) => `${(i / (n - 1)) * 300},${150 - v}`).join(' ');
-  return (
-    <Frame label="Ensemble forecast" note="Illustrative">
-      <svg viewBox="0 0 300 120" className="w-full" role="img" aria-label="Illustrative chart of actual price against the ensemble forecast">
-        {[30, 60, 90].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="var(--line)" strokeWidth="1" />)}
-        <polyline points={pts(actual)} fill="none" stroke="var(--muted)" strokeWidth="1.5" />
-        <polyline points={pts(pred)} fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="4 3" />
-      </svg>
-      <div className="mt-4 flex flex-wrap gap-4 font-mono text-xs text-muted">
-        <span className="flex items-center gap-2"><span className="h-0.5 w-4 bg-muted" />Actual</span>
-        <span className="flex items-center gap-2"><span className="h-0.5 w-4 bg-accent" />XGBoost · RF · SVR · LSTM blend</span>
-      </div>
     </Frame>
   );
 }
@@ -214,6 +194,111 @@ function CoalMind() {
   );
 }
 
+type Group = { hint?: string; label: string; a: [string, number]; b: [string, number]; max: number; unit?: string; lowerIsBetter?: boolean };
+
+function Compare({ label, note, groups, foot }: { label: string; note: string; groups: Group[]; foot: string }) {
+  return (
+    <Frame label={label} note={note}>
+      <div className="space-y-7">
+        {groups.map((g) => (
+          <Bar key={g.label} label={g.label} before={g.a[1]} after={g.b[1]} max={g.max} unit={g.unit ?? ''} lowerIsBetter={g.lowerIsBetter} hint={g.hint} beforeLabel={g.a[0]} afterLabel={g.b[0]} />
+        ))}
+        <p className="font-mono text-xs text-muted">{foot}</p>
+      </div>
+    </Frame>
+  );
+}
+
+function Flow({ label, note, steps, foot }: { label: string; note: string; steps: string[]; foot?: string }) {
+  return (
+    <Frame label={label} note={note}>
+      <ol className="space-y-2">
+        {steps.map((s, i) => (
+          <li key={s} className="flex items-center gap-3">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-surface font-mono text-xs">{i + 1}</span>
+            <span className="flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm">{s}</span>
+          </li>
+        ))}
+      </ol>
+      {foot && <p className="mt-4 font-mono text-xs text-muted">{foot}</p>}
+    </Frame>
+  );
+}
+
+function Stats({ label, note, items, foot }: { label: string; note: string; items: [string, string][]; foot: string }) {
+  return (
+    <Frame label={label} note={note}>
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+        {items.map(([v, k]) => (
+          <div key={k} className="flex flex-col-reverse bg-surface p-4">
+            <dt className="mt-1 text-xs leading-snug text-muted">{k}</dt>
+            <dd className="font-display text-3xl leading-none">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 font-mono text-xs text-muted">{foot}</p>
+    </Frame>
+  );
+}
+
+const Stock = () => (
+  <Compare label="Honest evaluation" note="5y AAPL · measured" foot="Walk-forward test: no model beat simply guessing 'up'"
+    groups={[
+      { label: 'Price error (MAPE)', a: ['Original recipe', 8.29], b: ['Naive', 1.2], max: 8.29, unit: '%', lowerIsBetter: true },
+      { label: 'Direction accuracy', a: ['Ridge', 51.0], b: ['Always up', 53.8], max: 60, unit: '%' },
+    ]} />
+);
+const Loan = () => (
+  <Compare label="Leakage, measured" note="ROC-AUC" foot="Out-of-time test, later loans only"
+    groups={[
+      { hint: 'inflated by leakage', label: 'SMOTE before the split', a: ['Split first', 0.654], b: ['SMOTE first', 0.893], max: 1 },
+      { label: 'Out-of-time', a: ['Grade only', 0.686], b: ['Model', 0.722], max: 1 },
+    ]} />
+);
+const Solar = () => (
+  <Compare label="Skill vs best baseline" note="Measured · small test set" foot="Original app scrambled 1,055 of 3,182 timestamps (day-first parsing)"
+    groups={[
+      { label: '15-minute horizon', a: ['Baseline', 0], b: ['Model', 11], max: 30, unit: '%' },
+      { label: '1-hour horizon', a: ['Baseline', 0], b: ['Model', 27], max: 30, unit: '%' },
+      { label: '3-hour horizon', a: ['Baseline', 0], b: ['Model', 11], max: 30, unit: '%' },
+    ]} />
+);
+const Bias = () => (
+  <Stats label="What the audit found" note="Measured" foot="Honest cross-source accuracy is about 0.62: a demo, not production"
+    items={[['~180', 'Unique texts in the "50,000-row" file'], ['~0.62', 'Cross-source accuracy'], ['12', 'Tests'], ['0', 'Rewrites trusted without re-scoring']]} />
+);
+const Cyber = () => (
+  <Flow label="Analyst pipeline" note="13 tests" steps={['Defang-aware IOC extraction', 'ATT&CK techniques with evidence', 'CISA KEV / NVD enrichment', 'Deterministic risk score', 'Optional LLM brief (sees structure, never raw text)']} />
+);
+const Drowsy = () => (
+  <Flow label="Post-drive analytics" note="13 tests" steps={['Per-frame EAR / MAR log (opt-in)', 'PERCLOS and microsleep events', 'Fatigue score and trend', 'Coach brief that keeps the pull-over call']} foot="Heuristics are unvalidated on real drivers" />
+);
+const Crime = () => (
+  <Compare label="Next-year forecast check" note="Synthetic data" foot="Leaky target-from-inputs model scored R² 0.998 on the same data"
+    groups={[{ label: 'Error (MAPE)', a: ['3-yr mean', 12.1], b: ['Model', 12.6], max: 15, unit: '%', lowerIsBetter: true }]} />
+);
+const Traffic = () => (
+  <Compare label="Original model vs doing nothing" note="12,316 accidents" foot="The original forest caught 0% of fatal accidents"
+    groups={[{ label: 'Accuracy', a: ['Always "Slight"', 84.6], b: ['Random Forest', 83.8], max: 100, unit: '%' }]} />
+);
+const AmazonAds = () => (
+  <Compare label="Negate only what is proven" note="Synthetic · 5 seeds" foot="Old rule: spend with zero orders. New rule needs enough clicks."
+    groups={[
+      { label: 'Profitable terms wrongly flagged', a: ['Old rule', 56], b: ['New rule', 0], max: 60, lowerIsBetter: true },
+      { label: 'Terms flagged', a: ['Old rule', 255], b: ['New rule', 8], max: 255, lowerIsBetter: true },
+    ]} />
+);
+const Harvest = () => (
+  <Flow label="Decision Brief" note="503 + 51 tests" steps={['Mandi prices and 7/30/90-day trends', 'MSP, weather, crop calendar', 'Diesel-indexed freight, best market', 'One ranked plan: sell now or wait']} foot="Every number behind the call is shown" />
+);
+const Mitti = () => (
+  <Flow label="Analysis pipeline" note="166 tests" steps={['Sentinel-2, Sentinel-1 radar, Landsat (live)', 'Z-score vs the field\'s own history', 'Random Forest second opinion (unvalidated)', 'Rule-based intercropping advice']} foot="Says 'no data' where it is not confident" />
+);
+const Goal = () => (
+  <Compare label="Funding score vs fixed 60/40" note="Rolling backtest" foot="Higher is better. Level with 60/40 on average over six households (0.907 vs 0.907)"
+    groups={[{ hint: 'higher is better', label: 'Example household', a: ['Stochastic', 0.945], b: ['Fixed 60/40', 0.987], max: 1 }]} />
+);
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
   'melody-wings': MelodyWings,
   'sentinel-soc': Sentinel,
@@ -221,10 +306,23 @@ const VISUALS: Record<string, () => React.JSX.Element> = {
   coalmind: CoalMind,
   medrelay: MedRelay,
   civicpulse: CivicPulse,
-  'stock-prediction': Equity,
+  'stock-prediction': Stock,
+  'loan-risk': Loan,
+  'solar-irradiance': Solar,
+  'bias-detection': Bias,
+  'cyber-threat-intel': Cyber,
+  'driver-drowsiness': Drowsy,
+  'crime-analytics': Crime,
+  'traffic-accident-risk': Traffic,
+  'amazon-ads-analytics': AmazonAds,
+  harvestiq: Harvest,
+  mittimate: Mitti,
+  goalwise: Goal,
 };
 
-export function ProjectVisual({ id }: { id: string }) {
+
+export function ProjectVisual({ id, className }: { id: string; className?: string }) {
   const V = VISUALS[id];
-  return V ? <V /> : null;
+  if (!V) return null;
+  return className ? <div className={className}><V /></div> : <V />;
 }
