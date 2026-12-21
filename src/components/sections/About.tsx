@@ -10,7 +10,7 @@ const SERVICES = [
 
 const NOW = [
   { k: 'Studying', v: 'Integrated M.Sc., CIT · CGPA 8.18 through semester 6' },
-  { k: 'Exploring', v: 'LLM evaluation, RAG, MLOps and automation' },
+  { k: 'Exploring', v: 'Agentic AI with human approval, RAG, LLM evaluation and on-prem LLMs' },
   { k: 'Off-screen', v: 'Secretary, Communication · Rotaract Club of Coimbatore Smart City' },
 ];
 

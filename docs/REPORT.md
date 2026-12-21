@@ -143,5 +143,6 @@ Bugs found and fixed during QA:
 - **Lighthouse and axe** were not run in this environment. Run the command above after deploying.
 - **Reduced motion** was verified by code review and CSS, not by emulating the media query in a browser.
 - **GitHub API**: unauthenticated, so heavy users on a shared IP can hit the 60 requests/hour limit. They see a clear message and a link to GitHub. A token would need a serverless proxy.
-- **Case-study visuals** exist for the four featured projects. The CivicPulse and Equity visuals are labelled "Illustrative" because they are mock-ups, not screenshots.
+- **Case-study visuals** exist for the five featured projects. Sentinel and Melody Wings show measured results; the CoalMind visual is labelled "Illustrative" and the Supply-Chain one "Example request", because they are mock-ups, not screenshots.
+- **Project content** was refreshed from the GitHub READMEs on 21 Dec 2026 (Sentinel SOC, Supply-Chain Copilot, CoalMind, MW StockMarket Analytics, AgriLens, PrepVise, YouTube MCP Server; MedRelay corrected to the 12 agents its README documents).
 - **Content still needed from Umang:** real screenshots or short clips for featured projects, a live URL for any deployed demo, and any testimonial he can attribute by name.

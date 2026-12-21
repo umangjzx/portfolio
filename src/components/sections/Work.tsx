@@ -75,7 +75,7 @@ export function Work() {
         index="01"
         label="Selected work"
         title={<>Things that shipped, and the thinking behind them.</>}
-        blurb="Four case studies, from production AI safety to a 14-agent clinical pipeline. Open any of them for the architecture, the trade-offs and what I learned."
+        blurb="Five case studies, from production AI safety to agents that cite their evidence and wait for a human to approve. Open any of them for the architecture, the trade-offs and what I learned."
       />
       <ol className="space-y-16 sm:space-y-24">{featured.map((p, i) => <CaseStudy key={p.id} p={p} i={i} />)}</ol>
 

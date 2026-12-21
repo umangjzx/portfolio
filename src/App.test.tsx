@@ -7,7 +7,7 @@ import { isRepoLink } from './lib/links';
 
 const ghUser = { public_repos: 48, followers: 2, created_at: '2024-02-07T10:11:31Z', html_url: 'https://github.com/umangjzx' };
 const ghRepos = [
-  { name: 'MedRealy', html_url: 'https://github.com/umangjzx/MedRealy', description: null, language: 'Python', stargazers_count: 0, pushed_at: '2026-03-07T00:00:00Z', homepage: null, fork: false },
+  { name: 'MedRealy', html_url: 'https://github.com/umangjzx/MedRelay', description: null, language: 'Python', stargazers_count: 0, pushed_at: '2026-03-07T00:00:00Z', homepage: null, fork: false },
   { name: 'portfolio', html_url: 'https://github.com/umangjzx/portfolio', description: 'This site', language: 'TypeScript', stargazers_count: 0, pushed_at: '2026-12-15T00:00:00Z', homepage: null, fork: false },
 ];
 
@@ -62,7 +62,7 @@ describe('case studies', () => {
     render(<App />);
     const dialog = await screen.findByRole('dialog', { name: 'MedRelay' });
     expect(within(dialog).getByText('How it’s built')).toBeInTheDocument();
-    expect(within(dialog).getByRole('link', { name: /View source on GitHub/ })).toHaveAttribute('href', 'https://github.com/umangjzx/MedRealy');
+    expect(within(dialog).getByRole('link', { name: /View source on GitHub/ })).toHaveAttribute('href', 'https://github.com/umangjzx/MedRelay');
 
     act(() => within(dialog).getByRole('button', { name: /Close/ }).click());
     await waitFor(() => expect(window.location.hash).toBe(''));
