@@ -660,6 +660,37 @@ export const PROJECTS: Project[] = [
     screenshots: [],
   },
   {
+    id: 'amazon-ads-analytics',
+    title: 'Amazon Ads Search-Term Analytics',
+    tagline: 'Negate only what the data can prove is waste',
+    category: 'Analytics / E-commerce',
+    year: '2026',
+    accent: ['#F59E0B', '#3f3d8c'],
+    description:
+      'Search-term analytics for Amazon Ads: an ML Hero/Potential/Others classifier and a transparent composite scorer, plus a new statistics-first API that decides which terms to negate, watch, reduce or scale.',
+    problem:
+      'The common "wasted spend" rule is spend with zero orders. With only a few clicks it flags profitable terms, because a term converting at break-even still shows no orders in a handful of clicks.',
+    solution:
+      'Computes each term\'s break-even conversion rate (CPC / (AOV x target ACOS)) and says NEGATE only when zero orders in that many clicks would be under 5% likely at break-even; otherwise WATCH, with the clicks still needed. Converting terms get REDUCE_BID or SCALE from Wilson confidence bounds, with capped bid changes.',
+    architecture: [
+      'Break-even and clicks-needed maths per term, Wilson bounds, shrunk conversion rate',
+      'Out-of-time backtest: decide on the first half, judge on the second',
+      'Optional LLM brief (Ollama, Groq, Gemini, OpenRouter) that is rejected unless it keeps every number',
+      'FastAPI, CLI, Dockerfile, CI, 15 new tests alongside the legacy ML scripts',
+    ],
+    impact: 'On synthetic data with known truth, the old rule flagged about 255 terms and wrongly cut about 56 profitable ones; the new NEGATE flagged about 8, all truly unprofitable. It is deliberately conservative and has not yet been run on a real export.',
+    metrics: [
+      { label: 'Old rule: profitable terms wrongly flagged', value: '~56' },
+      { label: 'New NEGATE: wrongly flagged', value: '0' },
+      { label: 'Tests', value: '45' },
+    ],
+    lessons: ['Zero conversions only means something once there are enough clicks.', 'A rule that flags less can be the better one.'],
+    techStack: ['Python', 'FastAPI', 'pandas', 'Scikit-learn', 'LightGBM', 'pytest'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/amazon-ads-search-term-analytics',
+    screenshots: [],
+  },
+  {
     id: 'traffic-accident-risk',
     title: 'India Traffic Accident Analytics',
     tagline: 'Pre-crash risk factors and a deliberately modest model',
