@@ -35,6 +35,108 @@ export const PROJECTS: Project[] = [
     screenshots: [],
   },
   {
+    id: 'sentinel-soc',
+    title: 'Sentinel SOC',
+    tagline: 'Multi-agent AI security analyst that cites its evidence',
+    category: 'Security AI',
+    year: '2026',
+    featured: true,
+    description:
+      'A team of AI agents that triages security alerts like a SOC analyst: it investigates logs and threat intel, argues with itself, proves every claim with a verified citation, and only proposes containment for a human to approve.',
+    problem:
+      'Security teams drown in alerts, and most are noise. An LLM that triages them can hallucinate evidence, be steered by instructions planted in log text, or take destructive actions on its own.',
+    solution:
+      'An agent graph: triage, a supervisor, identity, endpoint and network investigators in parallel, an adjudicator, an adversarial critic that checks every cited event ID, then a responder and a reporter. Each agent gets only the tools it needs, injected instructions in logs are redacted and flagged, and containment is a proposal gated by an approval matrix.',
+    architecture: [
+      'Python agent graph with least-privilege tools per agent; runs offline with no API key or on any OpenAI-compatible LLM',
+      'Programmatic citation check: every event ID must exist and must have been returned by a tool in that case',
+      'Read-only SQL firewall over a DuckDB log lake, protected assets and role-gated approvals',
+      'SHA-256 hash-chained audit trail and MITRE ATT&CK incident correlation into kill chains',
+    ],
+    impact:
+      'On a simulated company (18.5k events, 10 alerts, 4 of them benign look-alikes) the offline analyst gets 10/10 verdicts with 0 unsafe actions. A Claude Sonnet + Haiku run gets 9/10 with 100% citation validity and resists the prompt-injection test.',
+    metrics: [
+      { label: 'Verdicts (offline analyst)', value: '10/10' },
+      { label: 'Citation validity', value: '100%' },
+      { label: 'Unsafe actions (offline)', value: '0' },
+      { label: 'Tests in CI', value: '60' },
+    ],
+    lessons: [
+      'A verified citation is not a correctly scoped verdict: the one LLM miss cited real evidence, but from a different incident.',
+      'A deterministic offline analyst on the same graph makes the whole pipeline testable without an API key.',
+    ],
+    techStack: ['Python', 'Multi-agent systems', 'LLM tool calling', 'DuckDB', 'MITRE ATT&CK', 'Sigma'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/sentinel-soc',
+    screenshots: [],
+  },
+  {
+    id: 'supply-chain-copilot',
+    title: 'Supply-Chain Copilot',
+    tagline: 'Agentic AI planner on a Databricks lakehouse',
+    category: 'Agentic AI',
+    year: '2026',
+    featured: true,
+    description:
+      'An LLM agent that answers retail replenishment questions end to end: it queries the lakehouse, forecasts demand, reads supplier contracts and drafts purchase orders that a human must approve.',
+    problem:
+      'Retail chains lose sales to empty shelves and tie up cash in stock that does not move. Planners spend hours joining sales, inventory, supplier performance and contract terms to decide what to order, where and how much.',
+    solution:
+      'A tool-calling agent over six tools (list and describe tables, run SQL, forecast demand, search documents, draft a purchase order) on bronze/silver/gold Delta tables, with RAG over supplier contracts and the replenishment SOP. Forecasts use exponential smoothing with weekly seasonality, backtested against baselines; orders apply safety stock, MOQ and shelf-life rules and are saved as PENDING_APPROVAL.',
+    architecture: [
+      'Medallion pipeline: the same SQL builds DuckDB locally and Delta / Unity Catalog on Databricks',
+      'FastAPI streams every tool call over Server-Sent Events to a Next.js dashboard',
+      'SQL firewall: one read-only statement, forced row limit, one write per turn',
+      'MLflow tracing and evaluation; Mosaic AI Vector Search or BM25 over contracts',
+    ],
+    impact:
+      '10/10 on a 10-case eval covering accuracy, tool use, safety and prompt injection, on both GPT-4.1-mini and Llama 3.3 70B, with 39 tests in CI and a public live demo.',
+    metrics: [
+      { label: 'Eval cases, on 2 models', value: '10/10' },
+      { label: 'Agent tools', value: '6' },
+      { label: 'Tests in CI', value: '39' },
+    ],
+    techStack: ['Python', 'Databricks', 'DuckDB', 'MLflow', 'FastAPI', 'Next.js', 'LLM tool calling', 'RAG'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/supply-chain-copilot',
+    liveUrl: 'https://supply-chain-copilot.thankfulhill-66967e69.eastasia.azurecontainerapps.io',
+    screenshots: [],
+  },
+  {
+    id: 'coalmind',
+    title: 'CoalMind AI',
+    tagline: 'Auditable document intelligence for Coal India',
+    category: 'GenAI · Smart India Hackathon 2026',
+    year: '2026',
+    featured: true,
+    description:
+      'Turns decades of scanned and digital mining documents into a cited, auditable knowledge base for CMPDI and Coal India. Built for Smart India Hackathon 2026 (problem SIH 26023, Ministry of Coal).',
+    problem:
+      'When the Ministry of Coal or Parliament asks a question, officers dig by hand through scanned PDFs, production registers and correspondence: slow, inconsistent, and dependent on who knows where the data lives.',
+    solution:
+      'Upload, SHA-256 dedupe, OCR or text extraction, then rule + NER field extraction with per-field confidence and page and bounding-box provenance. Low-confidence values go to a human review queue. Accepted facts form a temporally valid knowledge graph plus a pgvector index, which power cited reports and a graph-aware RAG Q&A that declines rather than guesses.',
+    architecture: [
+      'FastAPI + PostgreSQL 16 with pgvector; React 18 + Vite front end',
+      'Ollama on-prem LLM by default, with a search-only fallback when it is down',
+      'Tesseract OCR and rule + NER extraction with {document, page, bbox} provenance',
+      'Role-based access for five personas, hash-chained audit log, PDF / DOCX / HTML export',
+    ],
+    impact:
+      'Every figure in an answer or report links back to its source page, and low-confidence values block a report from being finalised until a person verifies them.',
+    metrics: [
+      { label: 'Problem statement', value: 'SIH 26023' },
+      { label: 'User roles', value: '5' },
+      { label: 'pytest tests', value: '~80' },
+    ],
+    lessons: [
+      'In a government-accountability setting an untraceable AI answer is worse than no answer, so extraction and provenance come before generation.',
+    ],
+    techStack: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'pgvector', 'Ollama', 'Tesseract', 'RAG'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/CoalMind',
+    screenshots: [],
+  },
+  {
     id: 'medrelay',
     title: 'MedRelay',
     tagline: 'AI clinical handoff platform — voice to structured SBAR',
@@ -43,30 +145,83 @@ export const PROJECTS: Project[] = [
     featured: true,
     accent: ['#625fbf', '#3f3d8c'],
     description:
-      'AI-powered clinical handoff system that converts spoken nurse-to-nurse handoffs into structured SBAR reports using a 14-agent pipeline.',
+      'AI clinical handoff platform that records a bedside nurse handoff, structures it into an SBAR report through a 12-agent pipeline, and checks it for risk, medication safety and compliance.',
     problem:
-      'Clinical shift handoffs are verbal, inconsistent, and a leading source of medical error. Critical details get lost between shifts and there is no structured, searchable record.',
+      'Nursing handoffs are verbal, unstructured and error-prone: critical patient information is lost, allergies are missed and risk flags go unnoticed between shifts.',
     solution:
-      'A multi-agent pipeline (LangGraph + HuggingFace) transcribes voice handoffs, extracts clinical entities, scores patient risk, and emits a standardized SBAR report with a real-time dashboard for the incoming team.',
+      'Audio streams over WebSockets into a LangGraph pipeline. Whisper transcribes (Google Speech as fallback), a local Flan-T5 model extracts the SBAR fields, then specialist agents run in parallel: risk alerts on vitals and allergy-drug conflicts, drug-interaction and dose checks using OpenFDA data, Joint Commission NPSG and CMS compliance, vital-sign trends, and a 0–100 handoff quality score.',
     architecture: [
-      'FastAPI backend with JWT auth and WebSocket streaming',
-      '14-agent LangGraph orchestration for transcription → extraction → risk',
-      'HuggingFace ASR + clinical NER models',
-      'React + SQLite real-time dashboard',
+      'FastAPI + WebSockets, JWT auth with four roles (admin, supervisor, charge nurse, nurse)',
+      'LangGraph orchestration of 12 agents; specialists run in parallel with asyncio.gather',
+      'OpenAI Whisper → HuggingFace Flan-T5 SBAR extraction; all-MiniLM-L6-v2 for ICD-10/CPT and guideline retrieval',
+      'Gemini 2.5 Flash executive briefings, SQLite, React 19 + Vite + Tailwind front end',
     ],
-    impact: 'Cuts handoff documentation time and produces a consistent, auditable SBAR record for every shift change.',
+    impact:
+      'Every shift change produces a consistent SBAR record with risk, medication and compliance flags attached, instead of an unrecorded verbal handover.',
     metrics: [
-      { label: 'AI Agents', value: '14' },
+      { label: 'AI agents', value: '12' },
       { label: 'Handoff format', value: 'SBAR' },
-      { label: 'Latency', value: 'Real-time' },
+      { label: 'Access roles', value: '4' },
     ],
     lessons: [
       'Orchestrating many small agents beats one monolithic prompt for reliability.',
       'Streaming partial results keeps clinicians trusting the system.',
     ],
-    techStack: ['Python', 'FastAPI', 'React', 'LangGraph', 'HuggingFace', 'SQLite', 'WebSocket'],
+    techStack: ['Python', 'FastAPI', 'LangGraph', 'Whisper', 'HuggingFace', 'Gemini API', 'React', 'SQLite', 'WebSocket'],
     thumbnailUrl: '/assets/projects/medrelay.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/MedRelay',
+    screenshots: [],
+  },
+  {
+    id: 'mw-stock-analytics',
+    title: 'MW StockMarket Analytics',
+    tagline: 'Market intelligence from YouTube commentary, with RAG chat',
+    category: 'FinTech · GenAI',
+    year: '2026',
+    description:
+      'Discovers and transcribes YouTube market commentary, runs 8 parallel LLM extractors for theses, sentiment, tickers and key numbers, and pairs it with live quotes, fundamentals, technicals and news in a Next.js research app with pgvector search and a RAG chat assistant.',
+    techStack: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL', 'pgvector', 'Celery', 'Redis', 'Groq Whisper', 'Ollama'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/Mw_StockMarket_Analytics',
+    screenshots: [],
+  },
+  {
+    id: 'agrilens',
+    title: 'AgriLens',
+    tagline: 'AI farming assistant',
+    category: 'AgriTech',
+    year: '2026',
+    description:
+      'Full-stack farming platform with a CNN plant-disease classifier (38 PlantVillage classes, ONNX Runtime), crop, soil, irrigation and yield engines, live weather and mandi prices, and an LLM chatbot grounded on the farm’s own data. Every external feature falls back to clearly labelled demo data.',
+    techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'ONNX Runtime', 'JWT'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/Agrilens',
+    screenshots: [],
+  },
+  {
+    id: 'prepvise',
+    title: 'PrepVise',
+    tagline: 'Adaptive interview-prep platform',
+    category: 'EdTech',
+    year: '2026',
+    description:
+      'Interview prep with a 53k-question bank from openly licensed sources, difficulty-adaptive mock sessions, Leitner spaced repetition, optional AI grading and explanations, percentile analytics, and an admin console for content review.',
+    techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/PrepVise',
+    screenshots: [],
+  },
+  {
+    id: 'youtube-mcp',
+    title: 'YouTube MCP Server',
+    tagline: 'Remote MCP server bridging YouTube to Claude',
+    category: 'AI tooling',
+    year: '2026',
+    description:
+      'A remote Model Context Protocol server that wraps the YouTube Data API so Claude can search videos, read transcripts and write research digests, plus a local digest CLI and a channel-to-Word transcript exporter.',
+    techStack: ['Node.js', 'Express', 'MCP', 'YouTube Data API'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/Video-Summarizer-Youtube',
     screenshots: [],
   },
   {
@@ -75,7 +230,6 @@ export const PROJECTS: Project[] = [
     tagline: 'Smart community complaint management & analytics',
     category: 'Civic Tech',
     year: '2025',
-    featured: true,
     accent: ['#8583d0', '#625fbf'],
     description:
       'Complaint management platform with role-based access, real-time tracking, ML classification, and an admin analytics suite.',
@@ -101,7 +255,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['Python', 'PostgreSQL', 'Machine Learning', 'Bootstrap', 'HTML', 'CSS'],
     thumbnailUrl: '/assets/projects/civicpulse.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/civicpulse',
     screenshots: [],
   },
   {
@@ -110,7 +264,6 @@ export const PROJECTS: Project[] = [
     tagline: 'Non-linear modelling for stock forecasting',
     category: 'FinTech / ML',
     year: '2025',
-    featured: true,
     accent: ['#3f3d8c', '#10B981'],
     description:
       'Stock forecasting system blending XGBoost, Random Forest, SVR and LSTM models over 500+ trading days of market data.',
@@ -136,7 +289,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['Python', 'XGBoost', 'LSTM', 'yFinance', 'Scikit-learn'],
     thumbnailUrl: '/assets/projects/stock-prediction.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Stock-Prediction-Dashboard-AI',
     screenshots: [],
   },
   {
@@ -167,7 +320,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Time-aware splits are non-negotiable for honest time-series metrics.'],
     techStack: ['Python', 'Streamlit', 'LightGBM', 'XGBoost', 'CatBoost'],
     thumbnailUrl: '/assets/projects/solar-irradiance.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Hybrid-ML-Pipeline-for-Solar-Irradiance-Prediction',
     screenshots: [],
   },
   {
@@ -198,7 +351,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Personalization plus measurement is what makes a therapy tool credible.'],
     techStack: ['Python', 'Flask', 'SQLite', 'GenAI'],
     thumbnailUrl: '/assets/projects/cognisync.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Cognisync-Neurorehabilitation',
     screenshots: [],
   },
   {
@@ -229,7 +382,7 @@ export const PROJECTS: Project[] = [
     lessons: ['On-device inference earns trust for anything that watches behavior.'],
     techStack: ['Python', 'PyTorch', 'FastAPI', 'Chrome Extension', 'SQLite'],
     thumbnailUrl: '/assets/projects/pews.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Procrastination-Early-Warning-System-PEWS-',
     screenshots: [],
   },
   {
@@ -285,7 +438,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Loading a pre-trained model keeps inference instant and cheap.'],
     techStack: ['Python', 'Flask', 'Scikit-learn', 'Tailwind CSS', 'JavaScript'],
     thumbnailUrl: '/assets/projects/disease-prediction.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Disease-Prediction-and-Recommendation-System',
     screenshots: [],
   },
   {
@@ -314,7 +467,7 @@ export const PROJECTS: Project[] = [
     lessons: ['A single quantified number ($139K) changes the conversation with stakeholders.'],
     techStack: ['Power BI', 'DAX', 'Data Analytics'],
     thumbnailUrl: '/assets/projects/telecom-churn.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Telecom-Customer-Churn-Analysis-Dashboard-Power-BI',
     screenshots: [],
   },
   {
@@ -344,7 +497,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Handling class imbalance correctly mattered more than squeezing model accuracy.'],
     techStack: ['Python', 'XGBoost', 'Scikit-learn', 'SMOTE'],
     thumbnailUrl: '/assets/projects/loan-risk.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Lending-Club-Loan-Prediction',
     screenshots: [],
   },
   {
@@ -372,7 +525,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Synchronized slicers turn a static report into an exploratory tool.'],
     techStack: ['Power BI', 'DAX', 'HR Analytics'],
     thumbnailUrl: '/assets/projects/hr-analytics.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Job-Change-Prediction-HR-Analytics-Dashboard---Power-bi',
     screenshots: [],
   },
   {
@@ -400,7 +553,7 @@ export const PROJECTS: Project[] = [
     lessons: ['A professional web presence immediately builds trust with new customers.'],
     techStack: ['HTML', 'CSS', 'JavaScript'],
     thumbnailUrl: '/assets/projects/ich.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/ichwebsite',
     liveUrl: 'https://ich-chi.vercel.app',
     screenshots: [],
   },
@@ -429,7 +582,7 @@ export const PROJECTS: Project[] = [
     lessons: ['Clear messaging and clean design outperform flashy complexity for business sites.'],
     techStack: ['HTML', 'CSS', 'JavaScript'],
     thumbnailUrl: '/assets/projects/tcl.webp',
-    githubUrl: 'https://github.com/umangjzx',
+    githubUrl: 'https://github.com/umangjzx/Tcl-Website',
     liveUrl: 'https://tcl-ecru.vercel.app',
     screenshots: [],
   },

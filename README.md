@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# Umang Jaiswal — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal site of Umang Jaiswal, AI/ML engineer. Live at **https://portfolio-umangjaiswal.vercel.app**.
 
-Currently, two official plugins are available:
+React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · Canvas 2D · prerendered at build time · deployed on Vercel.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's on the page
 
-## React Compiler
+| Section | Notes |
+| --- | --- |
+| Hero | Kinetic serif headline plus the **signal field**: a canvas of noisy points that settle into three fitted curves. Moving the cursor through it adds noise back. |
+| Work | Four featured case studies and a full project index. Every project opens a deep-linkable case-study sheet (`/#project/<id>`) with problem, build, outcome, architecture, lessons and stack. |
+| About | Story, current focus, and the services I offer. |
+| Skills | Grouped toolkit. Each group links to the projects that actually use those tools; no self-rated percentages. |
+| Experience | Timeline of work and education, then leadership. |
+| Awards | Hackathon placings and publications. |
+| GitHub | Live data from the GitHub REST API: repo count, languages, last push, recently pushed repos. Loading, rate-limit and offline states are handled. |
+| Contact | Email, WhatsApp, copy-to-clipboard, Calendly, phone and socials. |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Also included: a ⌘K / Ctrl+K command palette, light and dark themes (with a View Transitions reveal), a floating WhatsApp button, and a scroll progress bar.
 
-## Expanding the ESLint configuration
+## Run it
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # vitest + Testing Library
+npm run lint
+npm run typecheck
+npm run build      # typecheck → client build → SSR build → prerender into dist/index.html
+npm run preview    # serve the production build at http://localhost:4173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Editing content
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+All content lives in `src/data/` and is typed by `src/types.ts`:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `profile.ts`: name, one-liner, story, links, availability
+- `projects.ts`: projects and case-study fields (`problem`, `solution`, `impact`, `architecture`, `lessons`, `metrics`, `githubUrl`, `liveUrl`). Set `featured: true` to promote a project.
+- `milestones.ts`: experience, education, leadership
+- `recognition.ts`: awards and publications
+- `skills.ts`: skill groups (`core` items are highlighted)
+- `nav.ts`: header navigation
+
+Add only facts you can back up. A test checks that every repository link points to `github.com/umangjzx`.
+
+## How it's built
+
 ```
+index.html                  theme + `js` flag set before first paint, meta / OG / JSON-LD
+src/main.tsx                hydrateRoot when prerendered HTML exists, createRoot in dev
+src/entry-server.tsx        renderToString for the build-time prerender
+scripts/prerender.mjs       injects the HTML into dist/index.html and preloads the two hero fonts
+src/App.tsx                 page shell
+src/components/
+  Header, Footer, CommandPalette, ProjectDialog, ProjectVisual, SignalField, ui
+  sections/                 Hero, Work, About, Skills, Experience, Recognition, GitHubActivity, Contact
+src/lib/
+  hooks.ts                  theme, reveal, active section, magnetic hover, project hash routing
+  github.ts                 GitHub API client, 30-min sessionStorage cache, pure summarize()
+  dialog.ts                 <dialog> helpers with a fallback for environments without the modal API
+  evidence.ts               whole-word skill to project matching
+  links.ts, icons.tsx
+```
+
+More detail is in [`docs/REPORT.md`](docs/REPORT.md) (design rationale, architecture, performance, accessibility, SEO, testing) and [`docs/AUDIT.md`](docs/AUDIT.md) (the audit this redesign started from).

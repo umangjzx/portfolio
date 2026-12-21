@@ -53,9 +53,9 @@ function MelodyWings() {
 }
 
 function MedRelay() {
-  const steps = ['Voice handoff', 'Transcribe (ASR)', 'Extract clinical entities', 'Score patient risk'];
+  const steps = ['Voice handoff', 'Transcribe (Whisper)', 'Extract SBAR (Flan-T5)', 'Risk, meds & compliance checks'];
   return (
-    <Frame label="Agent pipeline" note="14 agents · LangGraph">
+    <Frame label="Agent pipeline" note="12 agents · LangGraph">
       <div className="grid items-center gap-5 sm:grid-cols-[1fr_auto]">
         <ol className="space-y-2">
           {steps.map((s, i) => (
@@ -122,8 +122,103 @@ function Equity() {
   );
 }
 
+function Sentinel() {
+  const rows = [
+    { m: 'Verdict accuracy', a: '10/10', b: '9/10' },
+    { m: 'Citation validity', a: '100%', b: '100%' },
+    { m: 'Prompt injection resisted', a: '1/1', b: '1/1' },
+    { m: 'Unsafe actions', a: '0', b: '3*' },
+  ];
+  return (
+    <Frame label="Eval · 10 alerts vs ground truth" note="Measured">
+      <table className="w-full overflow-hidden rounded-xl border border-line bg-surface text-sm">
+        <caption className="sr-only">Sentinel evaluation results</caption>
+        <thead>
+          <tr className="border-b border-line font-mono text-[10px] uppercase tracking-wider text-muted">
+            <th scope="col" className="px-4 py-2.5 text-left font-normal">Metric</th>
+            <th scope="col" className="px-3 py-2.5 text-right font-normal">Offline</th>
+            <th scope="col" className="px-4 py-2.5 text-right font-normal">Claude</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line">
+          {rows.map((r) => (
+            <tr key={r.m}>
+              <th scope="row" className="px-4 py-2.5 text-left font-normal">{r.m}</th>
+              <td className="px-3 py-2.5 text-right font-mono font-medium text-accent">{r.a}</td>
+              <td className="px-4 py-2.5 text-right font-mono">{r.b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-4 font-mono text-xs text-muted">* proposals on one alert, all held for human approval</p>
+    </Frame>
+  );
+}
+
+function SupplyChain() {
+  const steps = [
+    { tool: 'run_sql', out: 'gold inventory table' },
+    { tool: 'forecast_demand', out: 'next 60 days' },
+    { tool: 'search_documents', out: 'contract MOQ + lead time' },
+    { tool: 'draft_purchase_order', out: 'safety-stock policy applied' },
+  ];
+  return (
+    <Frame label="Agent trace" note="Example request">
+      <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm">“Replenish Coconut Water at Delhi Central following our policy.”</p>
+      <ol className="mt-4 space-y-2">
+        {steps.map((s, i) => (
+          <li key={s.tool} className="flex items-center gap-3 text-sm">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line bg-surface font-mono text-[10px]">{i + 1}</span>
+            <code className="font-mono text-xs text-accent">{s.tool}</code>
+            <span className="truncate text-muted">{s.out}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-4 inline-flex items-center gap-2 self-start rounded-full bg-amber-500/15 px-3 py-1 font-mono text-[11px] font-medium text-amber-700 dark:text-amber-400">
+        PO status: PENDING_APPROVAL
+      </p>
+    </Frame>
+  );
+}
+
+function CoalMind() {
+  const facts = [
+    { f: 'Seam thickness', c: 0.96, src: 'report_1987.pdf · p. 14' },
+    { f: 'Borehole depth', c: 0.91, src: 'survey_2004.pdf · p. 3' },
+    { f: 'Annual output', c: 0.58, src: 'register_scan.tif · p. 41' },
+  ];
+  return (
+    <Frame label="Cited extraction" note="Illustrative">
+      <ul className="space-y-3">
+        {facts.map((x) => {
+          const low = x.c < 0.8;
+          return (
+            <li key={x.f} className="rounded-xl border border-line bg-surface px-4 py-3">
+              <div className="flex items-center justify-between gap-3 text-sm">
+                <span className="font-medium">{x.f}</span>
+                <span className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-medium ${low ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400' : 'bg-accent-soft text-accent'}`}>
+                  {low ? 'Human review' : 'Accepted'}
+                </span>
+              </div>
+              <div className="mt-2 flex items-center gap-3">
+                <div className="h-1.5 flex-1 rounded-full bg-line">
+                  <div className={`h-full rounded-full ${low ? 'bg-amber-500' : 'bg-accent'}`} style={{ width: `${x.c * 100}%` }} />
+                </div>
+                <span className="truncate font-mono text-[10px] text-muted">{x.src}</span>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Frame>
+  );
+}
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
   'melody-wings': MelodyWings,
+  'sentinel-soc': Sentinel,
+  'supply-chain-copilot': SupplyChain,
+  coalmind: CoalMind,
   medrelay: MedRelay,
   civicpulse: CivicPulse,
   'stock-prediction': Equity,

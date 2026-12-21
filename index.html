@@ -2,118 +2,106 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f6f3ee" />
+    <!-- Theme + JS flag before first paint: no flash, and reveal animations only hide content when JS runs. -->
     <script>
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
-      } catch (e) {}
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+            d.classList.add('dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0d12');
+          }
+        } catch (e) {}
+      })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-    <!-- Primary Meta -->
-    <title>Umang Jaiswal — AI Engineer, Data Scientist & Builder</title>
+    <title>Umang Jaiswal — AI/ML Engineer</title>
     <meta
       name="description"
-      content="Umang Jaiswal turns messy data into intelligent products. AI/ML engineer and full-stack builder shipping clinical AI, fintech models, and civic platforms."
+      content="Umang Jaiswal is an AI/ML engineer who builds LLM, RAG and data products that hold up in production: safety pipelines, clinical AI agents, forecasting models and full-stack apps. Coimbatore, India."
     />
     <meta name="author" content="Umang Jaiswal" />
-    <meta name="keywords" content="Umang Jaiswal, AI Engineer, Machine Learning, Data Scientist, Full Stack Developer, Portfolio" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://portfolio-umangjaiswal.vercel.app/" />
-    <meta property="og:title" content="Umang Jaiswal — AI Engineer, Data Scientist & Builder" />
-    <meta property="og:description" content="I turn messy data into intelligent products. Explore the work, the research, and the builds." />
-    <meta property="og:image" content="https://portfolio-umangjaiswal.vercel.app/og-image.png" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Umang Jaiswal — AI Engineer, Data Scientist & Builder" />
-    <meta name="twitter:description" content="I turn messy data into intelligent products." />
-    <meta name="twitter:image" content="https://portfolio-umangjaiswal.vercel.app/og-image.png" />
-
-    <!-- Canonical -->
     <link rel="canonical" href="https://portfolio-umangjaiswal.vercel.app/" />
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Umang Jaiswal",
-      "url": "https://portfolio-umangjaiswal.vercel.app",
-      "image": "https://portfolio-umangjaiswal.vercel.app/profile.jpg",
-      "jobTitle": "AI & ML Engineer",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "profitstory.ai"
-      },
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "Coimbatore Institute of Technology"
-      },
-      "knowsAbout": ["Machine Learning", "Artificial Intelligence", "Data Science", "Python", "React", "Full Stack Development"],
-      "sameAs": [
-        "https://github.com/umangjzx",
-        "https://www.linkedin.com/in/umang-jaiswal-n",
-        "https://www.instagram.com/umangjaiswal16._/"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Coimbatore",
-        "addressCountry": "IN"
-      }
-    }
-    </script>
-
-    <!-- Sitemap -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-    <!-- Preload critical above-the-fold image -->
-    <link rel="preload" as="image" href="/profile.jpg" type="image/jpeg" />
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Umang Jaiswal" />
+    <meta property="og:url" content="https://portfolio-umangjaiswal.vercel.app/" />
+    <meta property="og:title" content="Umang Jaiswal — AI/ML Engineer" />
+    <meta property="og:description" content="I turn messy data into intelligent products. Case studies in production AI safety, clinical agents, forecasting and civic tech." />
+    <meta property="og:image" content="https://portfolio-umangjaiswal.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Umang Jaiswal, AI/ML Engineer: I turn messy data into intelligent products." />
+    <meta property="profile:first_name" content="Umang" />
+    <meta property="profile:last_name" content="Jaiswal" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Umang Jaiswal — AI/ML Engineer" />
+    <meta name="twitter:description" content="I turn messy data into intelligent products." />
+    <meta name="twitter:image" content="https://portfolio-umangjaiswal.vercel.app/og-image.jpg" />
 
-    <!-- Fonts: Clash Display (display) + Satoshi (body) via Fontshare, Inter fallback via Google -->
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700,900&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://portfolio-umangjaiswal.vercel.app/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Umang Jaiswal",
+          "url": "https://portfolio-umangjaiswal.vercel.app/",
+          "image": "https://portfolio-umangjaiswal.vercel.app/profile-800.webp",
+          "jobTitle": "AI/ML Engineer",
+          "description": "AI/ML engineer building LLM, RAG, data and full-stack products.",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Coimbatore Institute of Technology"
+          },
+          "knowsAbout": [
+            "Machine Learning",
+            "Large Language Models",
+            "Retrieval-Augmented Generation",
+            "LangGraph",
+            "FastAPI",
+            "Google Cloud Run",
+            "MongoDB",
+            "React",
+            "Data Science"
+          ],
+          "award": [
+            "Winner, Data Science Hackathon, Techgyan, IIT Madras (2025)",
+            "Second Runner-Up, Hack24, Dr. N.G.P. College (2026)",
+            "Second Runner-Up, Astronova Hackathon 2K26, CIT (2026)"
+          ],
+          "address": { "@type": "PostalAddress", "addressLocality": "Coimbatore", "addressCountry": "IN" },
+          "sameAs": [
+            "https://github.com/umangjzx",
+            "https://www.linkedin.com/in/umang-jaiswal-n",
+            "https://www.instagram.com/umangjaiswal16._/"
+          ]
+        }
+      }
+    </script>
     <noscript>
-      <link
-        href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700,900&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet"
-      />
+      <style>
+        .reveal,
+        .word-rise,
+        .fade-up {
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+        }
+      </style>
     </noscript>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Ensure system fonts display immediately while custom fonts load -->
-    <style>
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      }
-    </style>
   </body>
 </html>

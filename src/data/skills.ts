@@ -44,9 +44,9 @@ export const SKILLS: SkillPlanet[] = [
 
 /** Skill groups as listed on the resume (source of truth for the Skills section). */
 export const SKILL_GROUPS: { label: string; items: string[]; core?: string[] }[] = [
-  { label: 'AI / ML & GenAI', items: ['Gemini API', 'LangGraph', 'Multi-agent systems', 'RAG', 'Whisper', 'HuggingFace Transformers', 'Scikit-learn', 'TensorFlow', 'XGBoost', 'LSTM', 'spaCy'], core: ['LangGraph', 'RAG', 'Gemini API', 'XGBoost'] },
-  { label: 'Backend & Web', items: ['FastAPI', 'Flask', 'REST APIs', 'WebSockets', 'JWT / RBAC auth', 'Stripe', 'Next.js', 'React'], core: ['FastAPI', 'React'] },
-  { label: 'Cloud & Databases', items: ['Cloud Run', 'Cloud Tasks', 'Cloud Build', 'Cloud Storage', 'BigQuery', 'MongoDB', 'PostgreSQL', 'SQLite', 'Firebase'], core: ['Cloud Run', 'MongoDB'] },
+  { label: 'AI / ML & GenAI', items: ['Multi-agent systems', 'LLM tool calling', 'RAG', 'LangGraph', 'Gemini API', 'Ollama', 'pgvector', 'MCP', 'MLflow', 'Whisper', 'HuggingFace Transformers', 'Scikit-learn', 'PyTorch', 'TensorFlow', 'XGBoost', 'LSTM', 'spaCy'], core: ['Multi-agent systems', 'RAG', 'LangGraph', 'XGBoost'] },
+  { label: 'Backend & Web', items: ['FastAPI', 'Flask', 'REST APIs', 'WebSockets', 'JWT / RBAC auth', 'Stripe', 'Next.js', 'React', 'Node.js', 'Express'], core: ['FastAPI', 'React'] },
+  { label: 'Cloud & Databases', items: ['Cloud Run', 'Cloud Tasks', 'Cloud Build', 'Cloud Storage', 'BigQuery', 'Databricks', 'DuckDB', 'MongoDB', 'PostgreSQL', 'SQLite', 'Redis', 'Celery', 'Docker', 'Firebase'], core: ['Cloud Run', 'PostgreSQL'] },
   { label: 'Languages', items: ['Python', 'C++', 'SQL', 'JavaScript', 'TypeScript', 'R', 'Bash'], core: ['Python', 'SQL'] },
   { label: 'Tools', items: ['Git', 'GitHub Actions', 'Docker', 'pytest', 'Sentry', 'Linux', 'Power BI'], core: ['pytest', 'GitHub Actions'] },
   { label: 'CS Fundamentals', items: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'] },

@@ -18,7 +18,7 @@ export const MILESTONES: TimelineMilestone[] = [
   {
     id: 'education-start',
     title: 'Integrated M.Sc. — Decision & Computing Sciences',
-    date: '2023',
+    date: '2023 – 2028',
     company: 'Coimbatore Institute of Technology',
     role: 'Student',
     type: 'education',
@@ -191,10 +191,10 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'Founder / Engineer',
     type: 'project',
     description:
-      'Shipped MedRelay, an AI clinical handoff system with a 14-agent LangGraph + HuggingFace pipeline for transcription, extraction, and risk detection.',
+      'Shipped MedRelay, an AI clinical handoff system with a 12-agent LangGraph pipeline (Whisper transcription, Flan-T5 SBAR extraction, risk, medication-safety and compliance checks).',
     impact: 'Turns voice handoffs into auditable SBAR reports in real time.',
     skills: ['LangGraph', 'FastAPI', 'React', 'HuggingFace', 'WebSocket'],
-    achievements: ['14-agent AI pipeline', 'Real-time SBAR dashboard'],
+    achievements: ['12-agent AI pipeline', 'Real-time SBAR dashboard'],
     order: 14,
   },
   {
