@@ -186,6 +186,103 @@ export const PROJECTS: Project[] = [
     screenshots: [],
   },
   {
+    id: 'harvestiq',
+    title: 'HarvestIQ',
+    tagline: 'Explainable mandi price discovery and market linkage for farmers',
+    category: 'AgriTech · Smart India Hackathon 2026',
+    year: '2026',
+    accent: ['#10B981', '#4b45c9'],
+    description:
+      'Market-linkage platform for smallholder farmers and FPOs (SIH 2026, PS 26132). It turns government mandi prices into 7/30/90-day trends, a nearest-market comparison and a sell-now-vs-wait call that shows every number behind it, in English, Hindi and Marathi.',
+    problem:
+      'Farmers sell without knowing local price trends, MSP, transport cost or which market pays best, and most advice tools are black boxes they cannot check.',
+    solution:
+      'A Decision Brief endpoint fuses prices, weather, MSP, crop calendar, diesel-indexed freight and storage/FPO discovery into one ranked plan. On top sit phone-based accounts, scored buyer matches, price-referenced counter-offers, deal tracking with an append-only audit ledger, disputes with an admin workflow, forward contracts and a retrieval-grounded assistant.',
+    architecture: [
+      'FastAPI + SQLAlchemy/Alembic backend, Next.js + Tailwind front end',
+      'Decision Brief orchestration over prices, weather, MSP, freight and NDVI',
+      'Grounded retrieval for the assistant, with a keyword fallback when embeddings are off',
+      'Append-only transaction ledger; en / hi / mr internationalisation',
+    ],
+    impact: 'Built Maharashtra-first but location-aware across India, with each recommendation explained rather than asserted.',
+    metrics: [
+      { label: 'Backend tests', value: '503' },
+      { label: 'Frontend tests', value: '51' },
+      { label: 'Languages', value: '3' },
+    ],
+    lessons: ['Showing the numbers behind a recommendation is what makes farmers trust it.'],
+    techStack: ['Python', 'FastAPI', 'Next.js', 'TypeScript', 'PostgreSQL', 'Tailwind CSS', 'RAG'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/harvestiq',
+    screenshots: [],
+  },
+  {
+    id: 'mittimate',
+    title: 'MittiMate',
+    tagline: 'Satellite crop-stress detection and an intercropping advisor',
+    category: 'AgriTech · Smart India Hackathon 2026',
+    year: '2026',
+    accent: ['#1a5f3f', '#aeade2'],
+    description:
+      'Crop-stress monitoring for Indian smallholders using Sentinel-2, Sentinel-1 radar and Landsat from Google Earth Engine, with z-score anomaly detection against each field\'s own history and a rule-based intercropping recommender.',
+    problem:
+      'Optical satellite indices go blind in monsoon cloud, and many tools report accuracy figures that no one can trace to field data.',
+    solution:
+      'Radar backscatter keeps working through cloud; Earth Engine computes statistics server-side so only derived numbers are stored. A Random Forest distilled from the rule-based classifier adds a second opinion that is documented as not yet validated against ground truth, and an LLM only words numbers that are already computed.',
+    architecture: [
+      'Next.js 14 dashboard (Leaflet, Recharts) over a FastAPI + PostGIS backend',
+      'Celery worker and daily beat for the satellite pipeline, ML and reports',
+      'Google Earth Engine and Open-Meteo, called live; no raster imagery persisted',
+      'Docker Compose stack; model card documents what each metric does and does not measure',
+    ],
+    impact: 'A platform that says "no data" where it is not confident instead of fabricating accuracy numbers.',
+    metrics: [
+      { label: 'Backend unit tests', value: '166' },
+      { label: 'Satellite sources', value: '3' },
+      { label: 'Stored imagery', value: 'None' },
+    ],
+    lessons: ['Report what a metric measures, or do not report it.'],
+    techStack: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL', 'Celery', 'Redis', 'Google Earth Engine', 'Docker'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/mittimate',
+    screenshots: [],
+  },
+  {
+    id: 'goalwise',
+    title: 'GoalWise',
+    tagline: 'Multi-goal household investing by stochastic optimisation',
+    category: 'Research · Decision Science',
+    year: '2026',
+    accent: ['#3f3d8c', '#F59E0B'],
+    description:
+      'M.Sc. research project on priority-based, multi-goal investing for Indian households: scenario generation from real fund, gold and CPI data, a multistage stochastic programme, and a rolling out-of-sample backtest against simple baselines, with a FastAPI and Next.js app.',
+    problem:
+      'Households have several goals with different horizons and priorities, and the usual answers are a fixed 60/40 split or one SIP per goal.',
+    solution:
+      'Bootstrapped scenarios with proxies for pre-fund history, a Pyomo/HiGHS stochastic model that postpones low-priority goals first, and a rolling backtest over nine 10-year windows that re-fits the scenario generator each year using only past data.',
+    architecture: [
+      'Data pipeline with unit-split repair, MoSPI CPI and SRS life tables',
+      'Scenario tree plus random goal events; Pyomo model solved with HiGHS',
+      'Five strategies compared with common random numbers and standard errors taken across start years',
+      'FastAPI service and Next.js app; optional local-model assistant, off by default',
+    ],
+    impact: 'The honest result: the stochastic plan does not beat fixed 60/40 on the example household (0.945 vs 0.987 funding score), is level with it on average across six households (0.907 vs 0.907), and beats per-goal SIPs in all of them.',
+    metrics: [
+      { label: 'Tests', value: '343' },
+      { label: 'Strategies compared', value: '5' },
+      { label: 'Backtest start years', value: '9' },
+      { label: 'Avg score vs 60/40 (6 households)', value: '0.907 vs 0.907' },
+    ],
+    lessons: [
+      'Report negative results with the sample size next to them: nine overlapping windows is a small sample.',
+      'A look-ahead list in the README is worth more than a good-looking table.',
+    ],
+    techStack: ['Python', 'Pyomo', 'FastAPI', 'Next.js', 'pandas', 'pytest'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/GoalWise',
+    screenshots: [],
+  },
+  {
     id: 'agrilens',
     title: 'AgriLens',
     tagline: 'AI farming assistant',
