@@ -63,11 +63,7 @@ export function ProjectDialog() {
             </h2>
             <p className="mt-3 text-xl text-muted">{p.tagline}</p>
 
-            {p.featured && (
-              <div className="mt-10">
-                <ProjectVisual id={p.id} />
-              </div>
-            )}
+            <ProjectVisual id={p.id} className="mt-10" />
 
             {p.metrics && (
               <dl
