@@ -299,6 +299,14 @@ const Goal = () => (
     groups={[{ hint: 'higher is better', label: 'Example household', a: ['Stochastic', 0.945], b: ['Fixed 60/40', 0.987], max: 1 }]} />
 );
 
+const Migrant = () => (
+  <Compare label="Memorised vs unseen templates" note="Measured" foot="Chance is 12.5%. The zero-shot router uses no training data."
+    groups={[
+      { hint: 'memorisation', label: 'Supervised classifier', a: ['Unseen', 16.8], b: ['Provided split', 98.1], max: 100, unit: '%' },
+      { label: 'Zero-shot router (native script)', a: ['Supervised', 16.8], b: ['Zero-shot', 72.3], max: 100, unit: '%' },
+    ]} />
+);
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
   'melody-wings': MelodyWings,
   'sentinel-soc': Sentinel,
@@ -318,6 +326,7 @@ const VISUALS: Record<string, () => React.JSX.Element> = {
   harvestiq: Harvest,
   mittimate: Mitti,
   goalwise: Goal,
+  migrantvoice: Migrant,
 };
 
 
