@@ -2,12 +2,13 @@
 
 export const PROFILE = {
   name: 'Umang Jaiswal',
+  fullName: 'Umang Jaiswal N',
   firstName: 'Umang',
   lastName: 'Jaiswal',
-  roles: ['AI & ML Engineer', 'Data Scientist', 'ML Researcher'],
+  roles: ['AI/ML Engineer', 'Applied Data Scientist', 'GenAI Systems Builder'],
   tagline: 'I turn messy data into intelligent products.',
   oneLiner:
-    'I build AI systems that hold up in production: LLM and RAG pipelines, evaluation harnesses, and the FastAPI, cloud and React layers around them. Most recently six months at ProfitStory.ai, taking a safety-detection pipeline from 40% to 100% recall.',
+    'I build AI systems meant to survive production — cited RAG pipelines, multi-agent workflows, rigorous evals, and the FastAPI, Cloud Run, and React stack around them. Recently spent 6 months at ProfitStory.ai pushing audio-safety recall from 40% to 100%.',
   location: 'Coimbatore, India',
   availability: 'Open to AI/ML roles & internships',
   email: 'umang2468jaiswal@gmail.com',
@@ -23,18 +24,40 @@ export const PROFILE = {
   photoUrl: '/profile.jpg',
 } as const;
 
+/** Core engineering principles drawn directly from the project case studies. */
+export const PRINCIPLES = [
+  {
+    index: '01',
+    title: 'Proof before claims',
+    body: 'No model ships without a naive baseline, a leak-free split, and a real test. If the signal isn’t there, I publish the negative result instead of tuning until it looks good.',
+    evidence: 'Stock Forecast · SkySweep · Loan Risk · MigrantVoice',
+  },
+  {
+    index: '02',
+    title: 'Trace every answer',
+    body: 'Outputs link back to verbatim source spans, page coordinates, or tool-returned event IDs. Anything the system can’t verify stops short of the user.',
+    evidence: 'Sentinel SOC · CoalMind AI · RAG Eval Harness',
+  },
+  {
+    index: '03',
+    title: 'Humans hold the keys',
+    body: 'Agents investigate, draft, and reason — deterministic guardrails decide. Containment actions, purchase orders, and safety flags wait for explicit approval.',
+    evidence: 'Supply-Chain Copilot · PhishGuard · Melody Wings',
+  },
+] as const;
+
 /** Narrative blocks for the About section storytelling. */
 export const STORY = {
   journey: {
-    title: 'Where I come from',
-    body: 'I study Decision and Computing Sciences at Coimbatore Institute of Technology, an integrated M.Sc. that sits between statistics, optimisation and computing. The thread through everything I build is the same: take something messy and real (clinical handoffs, market data, civic complaints, tutoring-session audio) and turn it into a product that makes a decision easier.',
+    title: 'The foundation',
+    body: 'I’m pursuing an Integrated M.Sc. in Decision and Computing Sciences at Coimbatore Institute of Technology — equal parts statistics, optimisation, and software engineering. Whether it’s bedside handoffs, civic complaints, market chatter, or live classroom audio, I like problems where the data starts noisy and the stakes are real.',
   },
   now: {
-    title: 'Where I’m going',
-    body: 'Six months of production work at ProfitStory.ai pulled me toward the part of ML that happens after the notebook: LLM engineering, RAG, evaluation, automation and MLOps. Shipping a Cloud Run worker, writing the 130-scenario harness that exposed eight scoring defects, keeping a 3,000-test suite green. Since then I have been building agents that cite their evidence and wait for a human to approve: a security-alert analyst, a supply-chain copilot, and CoalMind, document intelligence for Coal India.',
+    title: 'What I focus on now',
+    body: 'Six months at ProfitStory.ai shifted my obsession from training notebooks to everything after: evaluation harnesses, Cloud Run workers, security checks, and reliable LLM orchestration. Today I build evidence-citing agents, grounded RAG systems, and full-stack AI tools designed for human oversight.',
   },
   strengths: {
-    title: 'How I work',
-    body: 'Measure first. A model is only as good as the decision it changes, so I start with an evaluation set and a metric a person actually cares about, then build the simplest system that moves it, and the tests that keep it moved.',
+    title: 'Operating principle',
+    body: 'Define the failure mode before writing the first prompt. Build the evaluation set, beat the dumb baseline, ship the simplest architecture that clears the bar, and lock it down with tests.',
   },
 } as const;

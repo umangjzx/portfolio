@@ -113,4 +113,21 @@ describe('project data', () => {
     }
     expect(PROJECTS.filter((p) => isRepoLink(p.githubUrl)).length).toBeGreaterThanOrEqual(12);
   });
+
+  it('includes interactive research, resume preview, and accessibility controls', () => {
+    render(<App />);
+    expect(document.getElementById('research')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Open accessibility settings/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Open email draft/i })).toBeInTheDocument();
+  });
+
+  it('preserves all 41 projects including verified live URLs', () => {
+    expect(PROJECTS.length).toBe(41);
+    const byId = new Map(PROJECTS.map((p) => [p.id, p]));
+    expect(byId.get('civicpulse')?.liveUrl).toBe('https://civicpulse-umber.vercel.app');
+    expect(byId.get('thuthi-dairy')?.liveUrl).toBe('https://abi-projj.vercel.app');
+    expect(byId.get('supply-chain-copilot')?.liveUrl).toContain('azurecontainerapps.io');
+    expect(byId.get('ich-website')?.liveUrl).toBe('https://ich-chi.vercel.app');
+    expect(byId.get('tcl-website')?.liveUrl).toBe('https://tcl-ecru.vercel.app');
+  });
 });

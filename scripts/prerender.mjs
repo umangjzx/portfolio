@@ -13,9 +13,9 @@ if (!html.includes(marker)) throw new Error('prerender: <div id="root"></div> no
 
 const app = render();
 
-// Preload the two Latin font files the hero paints with, so the headline doesn't swap fonts late.
+// Preload the two primary Latin variable font files used above the fold.
 const assets = await readdir(resolve('dist/assets'));
-const critical = assets.filter((f) => /^(inter-latin-wght-normal|instrument-serif-latin-400-normal)-.*\.woff2$/.test(f));
+const critical = assets.filter((f) => /^(inter-latin-wght-normal|space-grotesk-latin-wght-normal)-.*\.woff2$/.test(f));
 const preloads = critical
   .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`)
   .join('\n    ');

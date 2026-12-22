@@ -3,12 +3,13 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 const THEME_KEY = 'theme';
 
 export const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  typeof window !== 'undefined' &&
+  (document.documentElement.classList.contains('a11y-reduced-motion') ||
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
 /**
- * Light/dark theme. The initial class is set by an inline script in index.html (no flash),
- * so rendering never depends on the theme: icons swap with `dark:` classes. That keeps the
- * prerendered HTML and the hydrated client identical.
+ * Dark-first Obsidian & Electric Cyan theme toggle with View Transitions circular reveal.
+ * The initial class is set by an inline script in index.html so SSR and hydration match.
  */
 export function useTheme() {
   const toggle = useCallback((x?: number, y?: number) => {
@@ -16,7 +17,7 @@ export function useTheme() {
     const next = root.classList.contains('dark') ? 'light' : 'dark';
     const apply = () => {
       root.classList.toggle('dark', next === 'dark');
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0e0d12' : '#f6f3ee');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#05070b' : '#f1f5f9');
       try {
         localStorage.setItem(THEME_KEY, next);
       } catch {
@@ -33,7 +34,7 @@ export function useTheme() {
       .then(() =>
         root.animate(
           { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${r}px at ${cx}px ${cy}px)`] },
-          { duration: 550, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' },
+          { duration: 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' },
         ),
       )
       .catch(() => {});
@@ -58,7 +59,7 @@ export function useReveal<T extends HTMLElement>() {
           io.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -100,7 +101,7 @@ export function useActiveSection(ids: string[]) {
 }
 
 /** Pulls an element a few pixels toward the pointer (fine pointers only, motion allowed). */
-export function useMagnetic<T extends HTMLElement>(strength = 0.25) {
+export function useMagnetic<T extends HTMLElement>(strength = 0.22) {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
@@ -123,6 +124,17 @@ export function useMagnetic<T extends HTMLElement>(strength = 0.25) {
     };
   }, [strength]);
   return ref;
+}
+
+/** Tracks cursor position relative to a tile for the luminous radial spotlight border. */
+export function useSpotlight<T extends HTMLElement>() {
+  const onPointerMove = useCallback((e: React.PointerEvent<T>) => {
+    if (e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, []);
+  return { onPointerMove };
 }
 
 /* ── Deep-linkable case studies: #project/<id> ── */
