@@ -17,7 +17,14 @@ export const PUBLICATIONS = [
   {
     title: 'Phishing Detection and Cybersecurity: A Hybrid AI Approach for Real-Time Threat Analysis',
     venue: 'IJRMSET',
-    note: '',
+    note: 'Peer-reviewed',
     date: 'Sep 2025',
   },
+];
+
+/** Foundational credentials listed on the resume (kept understated). */
+export const CERTIFICATIONS = [
+  { name: 'Python (Basic)', issuer: 'HackerRank' },
+  { name: 'Problem Solving (Basic)', issuer: 'HackerRank' },
+  { name: 'SQL (Basic)', issuer: 'HackerRank' },
 ];

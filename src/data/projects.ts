@@ -4,25 +4,26 @@ export const PROJECTS: Project[] = [
   {
     id: 'melody-wings',
     title: 'Melody Wings',
-    tagline: 'AI audio-safety pipeline for a nonprofit tutoring platform',
+    tagline: 'Production audio-safety pipeline for a nonprofit tutoring platform',
     category: 'Industry · ProfitStory.ai',
     year: '2026',
     featured: true,
     accent: ['#4b45c9', '#10B981'],
     description:
-      'Backend and AI safety work for Melody Wings, a nonprofit tutoring platform (web + Android), built during my AI/ML internship at ProfitStory.ai.',
+      'Core backend and AI-safety engineering for Melody Wings (web + Android), built during my six-month internship at ProfitStory.ai.',
     problem:
-      'Live tutoring sessions with young learners need automated safety review, but the detection service ran standalone, missed most risky scenarios (40% recall) and was slow on long transcripts.',
-    solution:
-      'Merged the audio-safety service into the main FastAPI backend as a scalable Cloud Run worker (Cloud Tasks, Cloud Storage), moved vector search to MongoDB, built a 130-scenario labelled evaluation harness and fixed 8 scoring defects in the Whisper → transformer → Gemini pipeline.',
-    architecture: [
-      'FastAPI + MongoDB backend, Next.js front end',
-      'Cloud Run worker fed by Cloud Tasks and Cloud Storage',
-      'Whisper transcription → transformer classifier → Gemini summaries',
-      'GitHub Actions + Cloud Build CI/CD, 3,000+ pytest tests',
-    ],
+      'Live tutoring sessions with young learners required automated safety checks, but the service ran isolated from the core API, missed 60% of risky scenarios, and choked on long transcripts.',
     impact:
-      'Recall rose from 40% to 100% at 0% false positives, and a 100k-word transcript now takes 1.3 s instead of 7.5 s.',
+      'Safety recall jumped from 40% to 100% at 0% false positives. Transcript analysis (100k words) dropped from 7.5 s to 1.3 s, caching eliminated 70% of reference-endpoint queries, and retiring Redis cut ~100 MB of memory.',
+    solution:
+      'Folded the audio-safety service into the main FastAPI backend as an async Cloud Run worker (Cloud Tasks + Cloud Storage), replaced ChromaDB with MongoDB vector search, shipped 24 secured admin APIs (68 tests), and resolved 8 scoring bugs in the Whisper → transformer → Gemini pipeline via a 130-scenario labelled harness. Also removed Redis (~100 MB freed), cut DB reads 70% through caching, and fixed a live Stripe checkout regression.',
+    architecture: [
+      'FastAPI + MongoDB vector search backend, Next.js front end (web + Android platform)',
+      'Cloud Run worker fed by Cloud Tasks and Cloud Storage; 24 secured admin APIs (68 tests)',
+      'Whisper transcription → transformer classifier → Gemini summaries (130-scenario eval harness)',
+      'Response caching (−70% DB queries), Redis removed (~100 MB saved), Stripe checkout fix',
+      'GitHub Actions + Cloud Build CI/CD, 3,000+ pytest tests (RBAC, JWT, field-level PII encryption)',
+    ],
     metrics: [
       { label: 'Recall (was 40%)', value: '100%' },
       { label: 'False positives', value: '0%' },
@@ -37,16 +38,16 @@ export const PROJECTS: Project[] = [
   {
     id: 'sentinel-soc',
     title: 'Sentinel SOC',
-    tagline: 'Multi-agent AI security analyst that cites its evidence',
+    tagline: 'Multi-agent security analyst that verifies every citation',
     category: 'Security AI',
     year: '2026',
     featured: true,
     description:
-      'A team of AI agents that triages security alerts like a SOC analyst: it investigates logs and threat intel, argues with itself, proves every claim with a verified citation, and only proposes containment for a human to approve.',
+      'A graph of specialised AI agents that triages security alerts end to end — investigating logs in parallel, challenging its own conclusions, proving every cited event ID, and holding containment actions for human sign-off.',
     problem:
-      'Security teams drown in alerts, and most are noise. An LLM that triages them can hallucinate evidence, be steered by instructions planted in log text, or take destructive actions on its own.',
+      'SOC teams burn out on alert noise, yet naive LLM triage introduces worse risks: hallucinated evidence, prompt injections hidden in log strings, and unchecked destructive actions.',
     solution:
-      'An agent graph: triage, a supervisor, identity, endpoint and network investigators in parallel, an adjudicator, an adversarial critic that checks every cited event ID, then a responder and a reporter. Each agent gets only the tools it needs, injected instructions in logs are redacted and flagged, and containment is a proposal gated by an approval matrix.',
+      'Designed a least-privilege agent graph: triage, supervisor, parallel identity/endpoint/network investigators, adjudicator, adversarial citation critic, responder, and reporter. Untrusted log text is redacted for injections, and every containment step outputs a role-gated proposal.',
     architecture: [
       'Python agent graph with least-privilege tools per agent; runs offline with no API key or on any OpenAI-compatible LLM',
       'Programmatic citation check: every event ID must exist and must have been returned by a tool in that case',
@@ -54,7 +55,7 @@ export const PROJECTS: Project[] = [
       'SHA-256 hash-chained audit trail and MITRE ATT&CK incident correlation into kill chains',
     ],
     impact:
-      'On a simulated company (18.5k events, 10 alerts, 4 of them benign look-alikes) the offline analyst gets 10/10 verdicts with 0 unsafe actions. A Claude Sonnet + Haiku run gets 9/10 with 100% citation validity and resists the prompt-injection test.',
+      'Offline analyst hits 10/10 verdicts with 0 unsafe actions across 18.5k simulated events (10 alerts, 4 benign look-alikes). Claude Sonnet + Haiku scores 9/10 with 100% citation validity and blocks the prompt-injection probe.',
     metrics: [
       { label: 'Verdicts (offline analyst)', value: '10/10' },
       { label: 'Citation validity', value: '100%' },
@@ -73,16 +74,16 @@ export const PROJECTS: Project[] = [
   {
     id: 'supply-chain-copilot',
     title: 'Supply-Chain Copilot',
-    tagline: 'Agentic AI planner on a Databricks lakehouse',
+    tagline: 'Tool-calling replenishment planner on a Databricks lakehouse',
     category: 'Agentic AI',
     year: '2026',
     featured: true,
     description:
-      'An LLM agent that answers retail replenishment questions end to end: it queries the lakehouse, forecasts demand, reads supplier contracts and drafts purchase orders that a human must approve.',
+      'End-to-end retail planning copilot: queries medallion Delta tables, forecasts demand, retrieves supplier contract terms, and drafts purchase orders held for human approval.',
     problem:
-      'Retail chains lose sales to empty shelves and tie up cash in stock that does not move. Planners spend hours joining sales, inventory, supplier performance and contract terms to decide what to order, where and how much.',
+      'Planners juggle stockouts against overstock daily, stitching together sales, inventory, lead times, and contract clauses by hand before every reorder.',
     solution:
-      'A tool-calling agent over six tools (list and describe tables, run SQL, forecast demand, search documents, draft a purchase order) on bronze/silver/gold Delta tables, with RAG over supplier contracts and the replenishment SOP. Forecasts use exponential smoothing with weekly seasonality, backtested against baselines; orders apply safety stock, MOQ and shelf-life rules and are saved as PENDING_APPROVAL.',
+      'Wired six guarded tools (schema lookup, read-only SQL, weekly-seasonal forecasting, contract RAG, and PO drafting) across bronze/silver/gold tables. Every drafted order enforces safety stock, MOQ, and shelf-life rules and lands as PENDING_APPROVAL.',
     architecture: [
       'Medallion pipeline: the same SQL builds DuckDB locally and Delta / Unity Catalog on Databricks',
       'FastAPI streams every tool call over Server-Sent Events to a Next.js dashboard',
@@ -90,7 +91,7 @@ export const PROJECTS: Project[] = [
       'MLflow tracing and evaluation; Mosaic AI Vector Search or BM25 over contracts',
     ],
     impact:
-      '10/10 on a 10-case eval covering accuracy, tool use, safety and prompt injection, on both GPT-4.1-mini and Llama 3.3 70B, with 39 tests in CI and a public live demo.',
+      'Scored 10/10 across accuracy, tool use, safety, and injection evals on both GPT-4.1-mini and Llama 3.3 70B, backed by 39 CI tests and a live deployment.',
     metrics: [
       { label: 'Eval cases, on 2 models', value: '10/10' },
       { label: 'Agent tools', value: '6' },
@@ -105,16 +106,16 @@ export const PROJECTS: Project[] = [
   {
     id: 'coalmind',
     title: 'CoalMind AI',
-    tagline: 'Auditable document intelligence for Coal India',
+    tagline: 'Provenance-first document intelligence for Coal India',
     category: 'GenAI / Document Intelligence',
     year: '2026',
     featured: true,
     description:
-      'Turns decades of scanned and digital mining documents into a cited, auditable knowledge base for CMPDI and Coal India. Built for CMPDI and Coal India (Ministry of Coal).',
+      'Converts decades of scanned mining registers, reports, and correspondence into a cited, review-gated knowledge base for CMPDI and Coal India.',
     problem:
-      'When the Ministry of Coal or Parliament asks a question, officers dig by hand through scanned PDFs, production registers and correspondence: slow, inconsistent, and dependent on who knows where the data lives.',
+      'Answering Ministry or Parliamentary queries meant officers manually hunting through scanned PDFs and paper ledgers — slow, fragile, and dependent on institutional memory.',
     solution:
-      'Upload, SHA-256 dedupe, OCR or text extraction, then rule + NER field extraction with per-field confidence and page and bounding-box provenance. Low-confidence values go to a human review queue. Accepted facts form a temporally valid knowledge graph plus a pgvector index, which power cited reports and a graph-aware RAG Q&A that declines rather than guesses.',
+      'Built an ingest pipeline combining SHA-256 dedupe, Tesseract OCR, and rule+NER extraction with bounding-box provenance. Low-confidence values route to human review, while verified facts populate a temporal knowledge graph and pgvector index for refusal-capable RAG Q&A.',
     architecture: [
       'FastAPI + PostgreSQL 16 with pgvector; React 18 + Vite front end',
       'Ollama on-prem LLM by default, with a search-only fallback when it is down',
@@ -122,7 +123,7 @@ export const PROJECTS: Project[] = [
       'Role-based access for five personas, hash-chained audit log, PDF / DOCX / HTML export',
     ],
     impact:
-      'Every figure in an answer or report links back to its source page, and low-confidence values block a report from being finalised until a person verifies them.',
+      'Every figure traces directly to its source page and box. Unverified low-confidence extractions physically block final report export until a reviewer signs off.',
     metrics: [
       { label: 'User roles', value: '5' },
       { label: 'pytest tests', value: '~80' },
@@ -138,17 +139,17 @@ export const PROJECTS: Project[] = [
   {
     id: 'medrelay',
     title: 'MedRelay',
-    tagline: 'AI clinical handoff platform — voice to structured SBAR',
+    tagline: 'Real-time voice-to-SBAR clinical handoff platform',
     category: 'Healthcare AI',
     year: '2026',
     featured: true,
     accent: ['#625fbf', '#3f3d8c'],
     description:
-      'AI clinical handoff platform that records a bedside nurse handoff, structures it into an SBAR report through a 12-agent pipeline, and checks it for risk, medication safety and compliance.',
+      'Records bedside nurse shift handoffs over WebSockets and runs a 12-agent LangGraph pipeline to produce structured, safety-checked SBAR reports.',
     problem:
-      'Nursing handoffs are verbal, unstructured and error-prone: critical patient information is lost, allergies are missed and risk flags go unnoticed between shifts.',
+      'Verbal shift handoffs drop critical context — allergies, vitals trends, and medication conflicts routinely slip between outgoing and incoming nurses.',
     solution:
-      'Audio streams over WebSockets into a LangGraph pipeline. Whisper transcribes (Google Speech as fallback), a local Flan-T5 model extracts the SBAR fields, then specialist agents run in parallel: risk alerts on vitals and allergy-drug conflicts, drug-interaction and dose checks using OpenFDA data, Joint Commission NPSG and CMS compliance, vital-sign trends, and a 0–100 handoff quality score.',
+      'Streams audio to Whisper transcription and local Flan-T5 SBAR extraction, then fans out parallel specialist agents for vital-sign risks, OpenFDA drug-interaction checks, NPSG/CMS compliance, and a 0–100 handoff quality score.',
     architecture: [
       'FastAPI + WebSockets, JWT auth with four roles (admin, supervisor, charge nurse, nurse)',
       'LangGraph orchestration of 12 agents; specialists run in parallel with asyncio.gather',
@@ -156,7 +157,7 @@ export const PROJECTS: Project[] = [
       'Gemini 2.5 Flash executive briefings, SQLite, React 19 + Vite + Tailwind front end',
     ],
     impact:
-      'Every shift change produces a consistent SBAR record with risk, medication and compliance flags attached, instead of an unrecorded verbal handover.',
+      'Replaces unrecorded verbal handovers with consistent, auditable SBAR records carrying live risk, medication, and compliance flags.',
     metrics: [
       { label: 'AI agents', value: '12' },
       { label: 'Handoff format', value: 'SBAR' },
@@ -179,6 +180,16 @@ export const PROJECTS: Project[] = [
     year: '2026',
     description:
       'Discovers and transcribes YouTube market commentary, runs 8 parallel LLM extractors for theses, sentiment, tickers and key numbers, and pairs it with live quotes, fundamentals, technicals and news in a Next.js research app with pgvector search and a RAG chat assistant.',
+    problem:
+      'Retail researchers spend hours watching long financial commentary videos and cross-checking claims manually against live prices, fundamentals, and technical indicators.',
+    solution:
+      'Built an automated ingestion pipeline that discovers and transcribes YouTube commentary via Groq Whisper, runs 8 parallel LLM extractors for structured theses, sentiment, tickers, and numeric claims, and indexes everything in pgvector alongside live market data.',
+    architecture: [
+      'Celery + Redis task queue for async video discovery and transcription (Groq Whisper)',
+      '8 parallel LLM extractors (Ollama) producing structured theses, tickers & sentiment',
+      'PostgreSQL + pgvector hybrid retrieval powering a grounded RAG chat assistant',
+      'FastAPI backend feeding a Next.js research dashboard with live quotes & technicals',
+    ],
     techStack: ['Python', 'FastAPI', 'Next.js', 'PostgreSQL', 'pgvector', 'Celery', 'Redis', 'Groq Whisper', 'Ollama'],
     thumbnailUrl: '',
     githubUrl: 'https://github.com/umangjzx/stockmarket-intelligence',
@@ -289,6 +300,16 @@ export const PROJECTS: Project[] = [
     year: '2026',
     description:
       'Full-stack farming platform with a CNN plant-disease classifier (38 PlantVillage classes, ONNX Runtime), crop, soil, irrigation and yield engines, live weather and mandi prices, and an LLM farm agent grounded on the farm’s own data (free-tier or local models, with an offline fallback). Every external feature falls back to clearly labelled demo data.',
+    problem:
+      'Smallholder farmers need actionable disease diagnosis, weather, soil, and mandi price intelligence in one place, without broken screens when external APIs are unavailable.',
+    solution:
+      'Combined an ONNX-served 38-class CNN plant-disease classifier with domain engines for crop, soil, irrigation, and yield, backed by a farm-data-grounded LLM agent and explicit demo-mode fallbacks for every external feed.',
+    architecture: [
+      'React front end with JWT auth and Node.js / Express REST API',
+      'MongoDB persistence for farm profiles, diagnostics, and advisory logs',
+      'ONNX Runtime CNN inference covering 38 PlantVillage disease classes',
+      'Grounded LLM farm agent with local/free-tier routing and offline fallback',
+    ],
     techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'ONNX Runtime', 'JWT'],
     thumbnailUrl: '',
     githubUrl: 'https://github.com/umangjzx/Agrilens',
@@ -302,6 +323,20 @@ export const PROJECTS: Project[] = [
     year: '2026',
     description:
       'Interview prep with a 53k-question bank from openly licensed sources, difficulty-adaptive mock sessions, Leitner spaced repetition, optional AI grading and explanations, percentile analytics, and an admin console for content review.',
+    problem:
+      'Generic static question lists waste prep time by repeating mastered topics while failing to adapt difficulty or track recall over time.',
+    solution:
+      'Curated a 53k-question bank with difficulty-adaptive mock interviews, Leitner spaced-repetition scheduling, optional AI grading and explanations, percentile analytics, and a content-review admin console.',
+    architecture: [
+      'React front end with percentile analytics and session runner',
+      'Node.js / Express API with JWT authentication and admin review console',
+      'MongoDB storing the 53k-question bank and spaced-repetition state',
+      'Optional AI grading and explanation layer with structured feedback',
+    ],
+    metrics: [
+      { label: 'Question bank', value: '53k' },
+      { label: 'Scheduling', value: 'Leitner SR' },
+    ],
     techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     thumbnailUrl: '',
     githubUrl: 'https://github.com/umangjzx/PrepVise',
@@ -315,6 +350,15 @@ export const PROJECTS: Project[] = [
     year: '2026',
     description:
       'A remote Model Context Protocol server that wraps the YouTube Data API so Claude can search videos, read transcripts and write research digests, plus a local digest CLI and a channel-to-Word transcript exporter.',
+    problem:
+      'Working with long YouTube research videos inside Claude requires repetitive manual transcript copying and loses structured search across channels.',
+    solution:
+      'Built a remote MCP server wrapping the YouTube Data API for direct search, transcript retrieval, and digest generation in Claude, paired with a local CLI and channel-to-DOCX exporter.',
+    architecture: [
+      'Node.js + Express remote MCP server exposing typed YouTube tools',
+      'YouTube Data API integration for search, metadata, and transcripts',
+      'Local digest CLI and batch channel-to-Word transcript exporter',
+    ],
     techStack: ['Node.js', 'Express', 'MCP', 'YouTube Data API'],
     thumbnailUrl: '',
     githubUrl: 'https://github.com/umangjzx/Video-Summarizer-Youtube',
@@ -353,6 +397,7 @@ export const PROJECTS: Project[] = [
     techStack: ['Python', 'PostgreSQL', 'Machine Learning', 'Bootstrap', 'HTML', 'CSS'],
     thumbnailUrl: '/assets/projects/civicpulse.webp',
     githubUrl: 'https://github.com/umangjzx/civicpulse',
+    liveUrl: 'https://civicpulse-umber.vercel.app',
     screenshots: [],
   },
   {
@@ -697,6 +742,7 @@ export const PROJECTS: Project[] = [
     techStack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'TanStack Query'],
     thumbnailUrl: '',
     githubUrl: 'https://github.com/umangjzx/thuthi-dairy-platform',
+    liveUrl: 'https://abi-projj.vercel.app',
     screenshots: [],
   },
   {

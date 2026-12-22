@@ -8,26 +8,16 @@ export function Header({ onToggleTheme }: { onToggleTheme: (x?: number, y?: numb
   const active = useActiveSection(NAV.map((n) => n.id));
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
 
-  // Show a backdrop once scrolled; tuck the bar away while reading downwards, bring it back on any upward scroll.
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 8);
-      setHidden(y > 640 && y > last + 4);
-      if (y < last - 4 || y < 640) setHidden(false);
-      last = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Slide the active pill under the current item (direct DOM write, no re-render).
   useEffect(() => {
     const ind = indicatorRef.current;
     const el = navRef.current?.querySelector<HTMLElement>(`[data-id="${active}"]`);
@@ -49,23 +39,32 @@ export function Header({ onToggleTheme }: { onToggleTheme: (x?: number, y?: numb
   }, [menu]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        hidden && !menu ? '-translate-y-full' : ''
-      } ${menu ? 'border-b border-line/70 bg-bg' : scrolled ? 'border-b border-line/70 bg-bg/85 backdrop-blur-md' : 'border-b border-transparent'}`}
-    >
-      <div aria-hidden className="scroll-progress absolute inset-x-0 bottom-0 h-px bg-accent" />
-      <div className="wrap flex h-16 items-center justify-between gap-4">
-        <a href="#top" className="flex shrink-0 items-center gap-2.5" aria-label={`${PROFILE.name}, back to top`}>
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-fg pt-0.5 font-display text-lg leading-none text-bg">U</span>
-          <span className="font-display text-xl">{PROFILE.name}</span>
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div
+        className={`wrap flex h-14 items-center justify-between gap-3 rounded-2xl border transition-all duration-300 ${
+          menu || scrolled
+            ? 'border-line bg-surface-elevated/92 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)] backdrop-blur-xl'
+            : 'border-line/70 bg-surface-elevated/65 backdrop-blur-md'
+        }`}
+        style={{ paddingInline: '1rem' }}
+      >
+        {/* Scroll progress bar tucked inside the floating bar */}
+        <div aria-hidden className="scroll-progress pointer-events-none absolute inset-x-6 bottom-0 h-[1.5px] rounded-full" />
+
+        <a href="#top" className="group flex shrink-0 items-center gap-2.5" aria-label={`${PROFILE.name}, back to top`}>
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent font-mono text-xs font-bold tracking-tight text-accent-fg shadow-[0_0_20px_-4px_var(--accent)] transition-transform duration-300 group-hover:scale-105">
+            UJ
+          </span>
+          <span className="font-display text-base font-semibold tracking-[-0.02em] sm:text-[1.05rem]">
+            {PROFILE.name}
+          </span>
         </a>
 
-        <nav ref={navRef} aria-label="Primary" className="relative hidden items-center rounded-full border border-line bg-surface/70 p-1 lg:flex">
+        <nav ref={navRef} aria-label="Primary" className="relative hidden items-center rounded-xl border border-line/80 bg-bg/60 p-1 lg:flex">
           <span
             ref={indicatorRef}
             aria-hidden
-            className="absolute left-0 top-1 bottom-1 rounded-full bg-fg opacity-0 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className="absolute bottom-1 left-0 top-1 rounded-lg bg-accent opacity-0 transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
           />
           {NAV.map((n) => (
             <a
@@ -73,43 +72,54 @@ export function Header({ onToggleTheme }: { onToggleTheme: (x?: number, y?: numb
               data-id={n.id}
               href={`#${n.id}`}
               aria-current={active === n.id ? 'location' : undefined}
-              className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors duration-300 ${active === n.id ? 'text-bg' : 'text-muted hover:text-fg'}`}
+              className={`relative rounded-lg px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors duration-300 ${
+                active === n.id ? 'font-semibold text-accent-fg' : 'text-muted hover:text-fg'
+              }`}
             >
               {n.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('open-palette'))}
-            className="hidden items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:text-fg xl:flex"
+            className="hidden items-center gap-2 rounded-lg border border-line bg-bg/60 px-2.5 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-line-strong hover:text-fg xl:flex"
             aria-label="Open command menu (Control K)"
           >
-            <Search width={14} height={14} /> <kbd className="font-mono text-xs">Ctrl K</kbd>
+            <Search width={13} height={13} />
+            <span>⌘K</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('open-a11y'))}
+            className="grid h-8 w-8 place-items-center rounded-lg border border-line bg-bg/60 font-mono text-[11px] font-semibold text-muted transition-colors hover:border-line-strong hover:text-fg"
+            aria-label="Open accessibility settings"
+            title="Accessibility settings"
+          >
+            Aa
           </button>
           <button
             type="button"
             onClick={(e) => onToggleTheme(e.clientX, e.clientY)}
-            className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:text-fg"
+            className="grid h-8 w-8 place-items-center rounded-lg border border-line bg-bg/60 text-muted transition-colors hover:border-line-strong hover:text-fg"
             aria-label="Toggle light and dark theme"
           >
-            <Moon className="dark:hidden" />
-            <Sun className="hidden dark:block" />
+            <Moon width={15} height={15} className="dark:hidden" />
+            <Sun width={15} height={15} className="hidden dark:block" />
           </button>
-          <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-85 sm:inline-flex"
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('open-resume'))}
+            className="hidden items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-fg shadow-[0_0_24px_-8px_var(--accent)] transition-opacity hover:opacity-90 sm:inline-flex"
           >
-            Resume <Download width={14} height={14} />
-          </a>
+            Resume <Download width={12} height={12} />
+          </button>
           <button
             type="button"
             onClick={() => setMenu((m) => !m)}
-            className="grid h-9 w-9 place-items-center rounded-full border border-line lg:hidden"
+            className="grid h-8 w-8 place-items-center rounded-lg border border-line bg-bg/60 lg:hidden"
             aria-expanded={menu}
             aria-controls="mobile-menu"
             aria-label={menu ? 'Close menu' : 'Open menu'}
@@ -123,24 +133,60 @@ export function Header({ onToggleTheme }: { onToggleTheme: (x?: number, y?: numb
       </div>
 
       {menu && (
-        <nav id="mobile-menu" aria-label="Mobile" className="wrap h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-line pb-6 lg:hidden">
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="wrap mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface/96 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-xl lg:hidden"
+        >
           <ul className="divide-y divide-line">
             {NAV.map((n, i) => (
-              <li key={n.id} className="fade-up" style={{ ['--d' as string]: `${i * 35}ms` }}>
+              <li key={n.id} className="fade-up" style={{ ['--d' as string]: `${i * 30}ms` }}>
                 <a
                   href={`#${n.id}`}
                   onClick={() => setMenu(false)}
-                  className={`flex items-center justify-between py-3.5 font-display text-[2rem] leading-none ${active === n.id ? 'text-accent' : ''}`}
+                  className={`flex items-center justify-between py-3.5 leading-none ${active === n.id ? 'text-accent' : ''}`}
                 >
-                  {n.label}
-                  <ArrowUpRight width={18} height={18} className="text-muted" />
+                  <span className="flex items-center gap-3">
+                    <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
+                    <span className="font-display text-2xl font-semibold tracking-[-0.02em]">{n.label}</span>
+                  </span>
+                  <ArrowUpRight width={16} height={16} className="text-muted" />
                 </a>
               </li>
             ))}
           </ul>
-          <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-fg py-3 font-medium text-bg">
-            Download resume <Download width={16} height={16} />
-          </a>
+          <div className="mt-5 grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                setMenu(false);
+                window.dispatchEvent(new Event('open-resume'));
+              }}
+              className="flex items-center justify-center gap-2 rounded-xl bg-accent py-3 font-mono text-xs font-semibold uppercase tracking-wider text-accent-fg"
+            >
+              Resume <Download width={14} height={14} />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMenu(false);
+                window.dispatchEvent(new Event('open-palette'));
+              }}
+              className="flex items-center justify-center gap-2 rounded-xl border border-line bg-bg/70 py-3 font-mono text-xs uppercase tracking-wider"
+            >
+              <Search width={14} height={14} /> Search
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setMenu(false);
+              window.dispatchEvent(new Event('open-a11y'));
+            }}
+            className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-bg/50 py-2.5 font-mono text-[11px] uppercase tracking-wider text-muted"
+          >
+            <span className="font-semibold text-fg">Aa</span> Accessibility controls
+          </button>
         </nav>
       )}
     </header>

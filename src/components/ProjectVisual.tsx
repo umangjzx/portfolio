@@ -5,11 +5,14 @@
 
 function Frame({ label, note, children }: { label: string; note?: string; children: React.ReactNode }) {
   return (
-    <div className="relative flex h-full min-h-[320px] flex-col overflow-hidden rounded-2xl border border-line bg-bg p-6">
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(var(--line)_1px,transparent_1px)] [background-size:18px_18px]" />
-      <div className="relative mb-5 flex items-center justify-between gap-3">
-        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">{label}</span>
-        {note && <span className="shrink-0 whitespace-nowrap rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-muted">{note}</span>}
+    <div className="relative flex h-full min-h-[250px] flex-col overflow-hidden rounded-xl border border-line bg-bg/90 p-4 sm:min-h-[290px] sm:p-6">
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-45 [background-image:linear-gradient(to_right,var(--line)_1px,transparent_1px),linear-gradient(to_bottom,var(--line)_1px,transparent_1px)] [background-size:28px_28px]" />
+      <div className="relative mb-4 flex items-center justify-between gap-3 border-b border-line/70 pb-3">
+        <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+          {label}
+        </span>
+        {note && <span className="shrink-0 whitespace-nowrap rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-accent">{note}</span>}
       </div>
       <div className="relative flex flex-1 flex-col justify-center">{children}</div>
     </div>
@@ -27,11 +30,11 @@ function Bar({ label, before, after, max, unit, lowerIsBetter, beforeLabel = 'Be
         { k: beforeLabel, v: before, cls: 'bg-line', hi: false },
         { k: afterLabel, v: after, cls: 'bg-accent', hi: true },
       ].map((r) => (
-        <div key={r.k} className="flex items-center gap-3">
-          <span className="w-24 shrink-0 font-mono text-[11px] text-muted">{r.k}</span>
+        <div key={r.k} className="flex items-center gap-2.5 sm:gap-3">
+          <span className="w-[4.75rem] shrink-0 truncate font-mono text-[10px] text-muted sm:w-24 sm:text-[11px]">{r.k}</span>
           <div className="h-7 flex-1 rounded-md bg-surface">
-            <div className={`flex h-full items-center justify-end rounded-md px-2 ${r.cls}`} style={{ width: `${Math.max((r.v / max) * 100, 24)}%` }}>
-              <span className={`whitespace-nowrap font-mono text-xs font-medium ${r.hi ? 'text-accent-fg' : 'text-fg'}`}>{r.v}{unit}</span>
+            <div className={`flex h-full items-center justify-end rounded-md px-2 ${r.cls}`} style={{ width: `${Math.max((r.v / max) * 100, 28)}%` }}>
+              <span className={`whitespace-nowrap font-mono text-[11px] font-medium sm:text-xs ${r.hi ? 'text-accent-fg' : 'text-fg'}`}>{r.v}{unit}</span>
             </div>
           </div>
         </div>
@@ -354,33 +357,121 @@ const InterviewIQ = () => (
   <Flow label="Where the keys live" note="26 tests" steps={['Browser sends only the prompt or file', 'Django checks token, rate limit and size', 'Server holds the LLM and Pinata keys', 'Evaluator output is validated; a failure is stored as unavailable']} foot="Bundle scan found none of the secrets. Live scoring was a small sanity check, not a benchmark." />
 );
 
+const MWStock = () => (
+  <Flow label="Research pipeline" note="8 parallel extractors" steps={['Discover & transcribe YouTube commentary (Groq Whisper)', '8 parallel LLM extractors: theses, sentiment, tickers', 'Index in PostgreSQL + pgvector with live quotes & filings', 'Next.js research app with grounded RAG chat']} />
+);
+
+const AgriLens = () => (
+  <Flow label="Smart farming stack" note="38 classes · ONNX" steps={['Leaf photo → ONNX Runtime CNN (38 PlantVillage classes)', 'Crop, soil, irrigation and yield advisory engines', 'Live weather and mandi prices with demo-mode fallback', 'Farm-data-grounded LLM assistant (offline-capable)']} />
+);
+
+const PrepVise = () => (
+  <Stats label="Platform snapshot" note="EdTech" foot="Openly licensed question bank with optional AI grading & admin console"
+    items={[['53k', 'Questions in bank'], ['Leitner', 'Spaced repetition'], ['Adaptive', 'Mock session difficulty'], ['JWT', 'Auth & admin review']]} />
+);
+
+const YouTubeMcp = () => (
+  <Flow label="MCP bridge" note="Remote MCP server" steps={['Claude invokes typed MCP tool call', 'Node.js / Express server wraps YouTube Data API', 'Fetches search hits, metadata & transcripts', 'Local digest CLI & channel-to-Word exporter']} />
+);
+
+const Cognisync = () => (
+  <Flow label="Neurorehab loop" note="18 tests" steps={['Patient profile & target motor cadence', 'Adaptive beat-generation engine (tempo coach)', 'Real-time session monitoring & clinician insights', 'Flask + SQLite with CSRF, throttling & security headers']} />
+);
+
+const Pews = () => (
+  <Compare label="Distraction detection" note="Synthetic · held-out" foot="On-device LSTM with checksum-verified model and rule-based fallback. Not validated on real users."
+    groups={[
+      { label: 'Old model vs LSTM (accuracy / AUC)', hint: 'different metrics, context only', a: ['Old "focused" acc.', 67.2], b: ['LSTM AUC (×100)', 98], max: 100 },
+      { label: 'Logistic baseline vs LSTM (AUC ×100)', a: ['Logistic low', 94], b: ['LSTM', 98], max: 100 },
+    ]} />
+);
+
+const DiseasePred = () => (
+  <Flow label="Symptom triage" note="Pre-trained .pkl" steps={['User selects reported symptoms in Tailwind UI', 'FastAPI serves Scikit-learn model (.pkl)', 'Tool-calling triage assistant explains options', 'Rule-based fallback when no LLM is configured']} />
+);
+
+const PhishGuard = () => (
+  <Flow label="Deterministic verdict" note="23 tests · 0 keys" steps={['Extension sends URL to FastAPI /analyze', 'Lexical, OpenPhish, RDAP age & SSRF-safe inspector', 'Deterministic scorer: safe / suspicious / dangerous', 'Optional LLM explains evidence — never sets verdict']} />
+);
+
+const VayuCast = () => (
+  <Compare label="Delhi NCR 72h AQI" note="492k forecasts · winter 2025-26" foot="Interval under-covers (72% vs 80% target); severe episodes (401+) remain hard (POD 0.39)."
+    groups={[
+      { label: 'MAE vs persistence', a: ['Persistence', 54.0], b: ['LightGBM', 37.2], max: 60, lowerIsBetter: true },
+      { label: 'Very Poor episode POD', a: ['Target cov. %', 80], b: ['Actual cov. %', 72], max: 100, unit: '%', hint: 'calibration check' },
+    ]} />
+);
+
+const ThuthiDairy = () => (
+  <Stats label="Commerce + BI stack" note="30 Prisma models" foot="React + TanStack Query on Node/Express, PostgreSQL & transactional stock updates"
+    items={[['30', 'Prisma data models'], ['RFM', 'K-Means clustering'], ['ABC', 'Inventory analysis'], ['PDF/XLSX', 'Automated reports']]} />
+);
+
+const LogisticsOpt = () => (
+  <Stats label="Heuristic schedule" note="O(n log k)" foot="Priority-weighted LPT min-heap over Haversine distances from New Delhi"
+    items={[['100', 'City deliveries'], ['0.05%', 'Agent load imbalance'], ['55.3 km', 'Max gap / 102,322 km'], ['<4 ms', 'Solve time']]} />
+);
+
+const TelecomChurn = () => (
+  <Stats label="Verified .pbix KPIs" note="7,043 customers" foot="Associations, not causes. Recomputed directly from the Power BI data model."
+    items={[['26.5%', 'Overall churn rate'], ['$139K', 'MRR at risk / mo'], ['47%', 'First-year churn'], ['2.8%', 'Two-year contract']]} />
+);
+
+const HrAnalytics = () => (
+  <Stats label="Verified .pbix KPIs" note="19,158 candidates" foot="~35% lack company info (38% switch rate vs 17.9% for the rest)."
+    items={[['19,158', 'Total candidates'], ['24.9%', 'Would switch jobs'], ['49.8%', 'Low city dev. Q1'], ['10.4%', 'High city dev. Q4']]} />
+);
+
+const IchWeb = () => (
+  <Flow label="Business storefront" note="Live on Vercel" steps={['Responsive product showcase for industrial chains & hardware', 'Clear inquiry & contact paths for B2B buyers', 'Deployed cleanly on Vercel']} />
+);
+
+const TclWeb = () => (
+  <Flow label="Corporate site" note="Live on Vercel" steps={['Service-focused corporate layout & brand identity', 'Responsive across desktop, tablet and mobile', 'Deployed cleanly on Vercel']} />
+);
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
   'melody-wings': MelodyWings,
   'sentinel-soc': Sentinel,
   'supply-chain-copilot': SupplyChain,
   coalmind: CoalMind,
   medrelay: MedRelay,
+  'mw-stock-analytics': MWStock,
+  harvestiq: Harvest,
+  mittimate: Mitti,
+  goalwise: Goal,
+  agrilens: AgriLens,
+  prepvise: PrepVise,
+  'youtube-mcp': YouTubeMcp,
   civicpulse: CivicPulse,
   'stock-prediction': Stock,
   'loan-risk': Loan,
   'solar-irradiance': Solar,
+  cognisync: Cognisync,
+  pews: Pews,
+  'dsa-visualizer': Dsa,
+  'disease-prediction': DiseasePred,
+  migrantvoice: Migrant,
+  'sign-language': Sign,
+  phishguard: PhishGuard,
+  vayucast: VayuCast,
+  'thuthi-dairy': ThuthiDairy,
+  'logistics-optimizer': LogisticsOpt,
+  'mlops-lifecycle': Mlops,
+  'rag-eval-harness': Rag,
+  skysweep: SkySweep,
+  handsfree: HandsFree,
+  interviewiq: InterviewIQ,
   'bias-detection': Bias,
   'cyber-threat-intel': Cyber,
   'driver-drowsiness': Drowsy,
   'crime-analytics': Crime,
   'traffic-accident-risk': Traffic,
   'amazon-ads-analytics': AmazonAds,
-  harvestiq: Harvest,
-  mittimate: Mitti,
-  goalwise: Goal,
-  migrantvoice: Migrant,
-  'sign-language': Sign,
-  'mlops-lifecycle': Mlops,
-  'rag-eval-harness': Rag,
-  skysweep: SkySweep,
-  handsfree: HandsFree,
-  interviewiq: InterviewIQ,
-  'dsa-visualizer': Dsa,
+  'telecom-churn': TelecomChurn,
+  'hr-analytics': HrAnalytics,
+  'ich-website': IchWeb,
+  'tcl-website': TclWeb,
 };
 
 

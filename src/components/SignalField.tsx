@@ -2,31 +2,35 @@ import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '../lib/hooks';
 
 /**
- * The hero's signature visual: noisy points that organise themselves into three flowing
- * "signal" curves. The pointer scatters nearby points back into noise; they settle again
- * when it leaves. Plain Canvas 2D (no WebGL library) — the effect is 2D, so three.js would
- * add ~150 KB for nothing.
- *
- * Performance: point count scales with width, DPR is capped at 2, the loop only runs while
- * the canvas is on screen and the tab is visible. Reduced motion: one static, settled frame.
+ * Interactive 3D Neural Lattice (pure Canvas 2D, zero WebGL bundle cost).
+ * A rotating geodesic constellation of connected AI nodes with depth fog,
+ * subtle cyan/violet glow, and smooth pointer-driven parallax orbit.
  */
+interface Node3D {
+  x: number;
+  y: number;
+  z: number;
+  size: number;
+  layer: number; // 0 = core cyan, 1 = outer indigo
+}
 
-const SERIES = [
-  { base: 0.4, amp: 0.22, freq: 1.1, speed: 0.22, phase: 0.0, spread: 0.05, accent: true },
-  { base: 0.58, amp: 0.16, freq: 1.7, speed: -0.17, phase: 1.9, spread: 0.035, accent: false },
-  { base: 0.76, amp: 0.1, freq: 2.4, speed: 0.12, phase: 4.1, spread: 0.025, accent: false },
-];
-const INTRO_MS = 2400;
-const RADIUS = 130;
-
-function mulberry32(seed: number) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+function createLattice(count: number): Node3D[] {
+  const nodes: Node3D[] = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < count; i++) {
+    const y = 1 - (i / (count - 1)) * 2;
+    const radius = Math.sqrt(1 - y * y);
+    const theta = golden * i;
+    const shell = i % 3 === 0 ? 0.62 : 1.0;
+    nodes.push({
+      x: Math.cos(theta) * radius * shell,
+      y: y * shell,
+      z: Math.sin(theta) * radius * shell,
+      size: shell < 0.8 ? 2.6 : 2.0,
+      layer: shell < 0.8 ? 0 : 1,
+    });
+  }
+  return nodes;
 }
 
 export default function SignalField({ readoutId }: { readoutId?: string }) {
@@ -39,134 +43,183 @@ export default function SignalField({ readoutId }: { readoutId?: string }) {
 
     const reduce = prefersReducedMotion();
     const readout = readoutId ? document.getElementById(readoutId) : null;
-    const rand = mulberry32(7);
+    const nodes = createLattice(62);
+
+    // Precompute neighbor edges in 3D space
+    const edges: [number, number, number][] = [];
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dz = nodes[i].z - nodes[j].z;
+        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (dist < 0.56) edges.push([i, j, dist]);
+      }
+    }
 
     let w = 0;
     let h = 0;
     let dpr = 1;
-    let n = 0;
-    // Struct-of-arrays for speed.
-    let u: Float32Array, s: Uint8Array, nx: Float32Array, ny: Float32Array, ox: Float32Array, oy: Float32Array;
-    let x: Float32Array, y: Float32Array, chaos: Float32Array, wob: Float32Array, res: Float32Array;
+    let accent = '#22d3ee';
+    let accent2 = '#818cf8';
+    let muted = '#64748b';
 
-    const build = () => {
-      const count = w < 640 ? 520 : w < 1100 ? 900 : 1500;
-      if (count === n) return;
-      n = count;
-      u = new Float32Array(n);
-      s = new Uint8Array(n);
-      nx = new Float32Array(n);
-      ny = new Float32Array(n);
-      ox = new Float32Array(n);
-      oy = new Float32Array(n);
-      x = new Float32Array(n);
-      y = new Float32Array(n);
-      chaos = new Float32Array(n);
-      wob = new Float32Array(n);
-      res = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        s[i] = i % SERIES.length;
-        u[i] = rand();
-        nx[i] = rand();
-        ny[i] = rand();
-        const a = rand() * Math.PI * 2;
-        const r = Math.sqrt(rand());
-        ox[i] = Math.cos(a) * r;
-        oy[i] = Math.sin(a) * r;
-        wob[i] = rand() * Math.PI * 2;
-        // Gaussian residual: points scatter around the curve like observations around a fitted model.
-        res[i] = Math.sqrt(-2 * Math.log(rand() + 1e-9)) * Math.cos(2 * Math.PI * rand());
-        x[i] = nx[i] * w;
-        y[i] = ny[i] * h;
-      }
-    };
-
-    let accent = '#4b45c9';
-    let muted = '#625f6e';
     const readColors = () => {
       const cs = getComputedStyle(document.documentElement);
       accent = cs.getPropertyValue('--accent').trim() || accent;
+      accent2 = cs.getPropertyValue('--accent-2').trim() || accent2;
       muted = cs.getPropertyValue('--muted').trim() || muted;
     };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width;
-      h = rect.height;
+      w = Math.max(rect.width, 1);
+      h = Math.max(rect.height, 1);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      build();
     };
 
-    const pointer = { x: -1e4, y: -1e4, on: false };
+    let targetRotX = 0.28;
+    let targetRotY = 0;
+    let rotX = 0.28;
+    let rotY = 0;
+    let pointerActive = false;
+
     const host = canvas.parentElement ?? canvas;
     const onMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
-      pointer.on = true;
-      if (reduce) draw(performance.now(), true);
+      const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+      targetRotY = nx * 0.9;
+      targetRotX = -ny * 0.65;
+      pointerActive = true;
+      if (reduce) draw(0);
     };
     const onLeave = () => {
-      pointer.on = false;
-      pointer.x = pointer.y = -1e4;
-      if (reduce) draw(performance.now(), true);
+      pointerActive = false;
+      if (reduce) draw(0);
     };
 
-    const start = performance.now();
     let lastReadout = 0;
 
-    const draw = (now: number, settled = false) => {
-      const t = reduce ? 0 : now / 1000;
-      const k = settled ? 1 : Math.min(1, (now - start) / INTRO_MS);
-      const intro = 1 - Math.pow(1 - k, 3); // easeOutCubic
-      const disorderIntro = 1 - intro;
+    const draw = (now: number) => {
+      const t = reduce ? 0.6 : now * 0.00038;
+      if (!pointerActive && !reduce) {
+        rotY += (t - rotY) * 0.06;
+        rotX += (0.28 + Math.sin(t * 0.8) * 0.14 - rotX) * 0.04;
+      } else {
+        rotY += ((t * 0.55 + targetRotY) - rotY) * 0.07;
+        rotX += (targetRotX - rotX) * 0.07;
+      }
+
       ctx.clearRect(0, 0, w, h);
-      let total = 0;
 
-      for (let si = 0; si < SERIES.length; si++) {
-        const ser = SERIES[si];
-        ctx.fillStyle = ser.accent ? accent : muted;
-        ctx.globalAlpha = ser.accent ? 0.85 : 0.42;
-        const size = ser.accent ? 2.2 : 1.7;
-        for (let i = si; i < n; i += SERIES.length) {
-          const hx = u[i] * w;
-          const ang = u[i] * ser.freq * Math.PI * 2 + ser.phase + t * ser.speed;
-          const hy = h * (ser.base + ser.amp * (Math.sin(ang) * 0.75 + Math.sin(ang * 2.3 + 1) * 0.25) + res[i] * ser.spread);
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = Math.min(w, h) * 0.39;
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
 
-          // Pointer turns nearby points back into noise; it lingers, then settles.
-          const dx = hx - pointer.x;
-          const dy = hy - pointer.y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          const target = pointer.on && d < RADIUS ? Math.pow(1 - d / RADIUS, 1.5) : 0;
-          chaos[i] += (target - chaos[i]) * (target > chaos[i] ? 0.25 : reduce ? 1 : 0.035);
+      // Subtle core halo
+      const halo = ctx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, radius * 1.25);
+      halo.addColorStop(0, accent + '26');
+      halo.addColorStop(0.55, accent2 + '0f');
+      halo.addColorStop(1, 'transparent');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, w, h);
 
-          const c = chaos[i];
-          const jitter = (disorderIntro + c) * (reduce ? 0 : 5);
-          const tx =
-            hx + (nx[i] * w - hx) * disorderIntro + ox[i] * RADIUS * 1.25 * c + Math.sin(t * 2.1 + wob[i]) * jitter;
-          const ty =
-            hy + (ny[i] * h - hy) * disorderIntro + oy[i] * RADIUS * 1.25 * c + Math.cos(t * 1.7 + wob[i]) * jitter;
+      // Orbit rings
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = 0.12;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 1.16, radius * 0.44, -0.22, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = accent2;
+      ctx.globalAlpha = 0.1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 1.08, radius * 0.38, 0.34, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
 
-          if (settled || reduce) {
-            x[i] = tx;
-            y[i] = ty;
-          } else {
-            x[i] += (tx - x[i]) * 0.14;
-            y[i] += (ty - y[i]) * 0.14;
-          }
-          ctx.fillRect(x[i] - size / 2, y[i] - size / 2, size, size);
-          total += Math.max(disorderIntro, c);
+      // Project nodes
+      const projected = nodes.map((nd) => {
+        const x1 = nd.x * cosY - nd.z * sinY;
+        const z1 = nd.x * sinY + nd.z * cosY;
+        const y2 = nd.y * cosX - z1 * sinX;
+        const z2 = nd.y * sinX + z1 * cosX;
+        const depth = 2.8 / (2.8 - z2);
+        return {
+          px: cx + x1 * radius * depth,
+          py: cy + y2 * radius * depth,
+          z: z2,
+          depth,
+          size: nd.size * depth,
+          layer: nd.layer,
+        };
+      });
+
+      // Draw edges
+      for (const [i, j, dist] of edges) {
+        const a = projected[i];
+        const b = projected[j];
+        const avgZ = (a.z + b.z) * 0.5;
+        const alpha = Math.max(0.03, Math.min(0.42, ((avgZ + 1.1) / 2.2) * (1 - dist / 0.62) * 0.52));
+        ctx.strokeStyle = a.layer === 0 && b.layer === 0 ? accent : avgZ > 0.2 ? accent2 : muted;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = avgZ > 0.25 ? 1.15 : 0.7;
+        ctx.beginPath();
+        ctx.moveTo(a.px, a.py);
+        ctx.lineTo(b.px, b.py);
+        ctx.stroke();
+      }
+
+      // Draw pulsing signal packets along select edges
+      if (!reduce) {
+        const pulseIdx = Math.floor(now * 0.002) % Math.max(edges.length, 1);
+        for (let k = 0; k < 6; k++) {
+          const [i, j] = edges[(pulseIdx + k * 19) % edges.length];
+          const a = projected[i];
+          const b = projected[j];
+          const u = ((now * 0.0012 + k * 0.37) % 1);
+          const sx = a.px + (b.px - a.px) * u;
+          const sy = a.py + (b.py - a.py) * u;
+          ctx.globalAlpha = 0.9;
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Draw nodes sorted back-to-front
+      const sorted = [...projected].sort((a, b) => a.z - b.z);
+      for (const nd of sorted) {
+        const alpha = Math.max(0.22, Math.min(1, (nd.z + 1.15) / 2.1));
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = nd.layer === 0 ? accent : nd.z > 0.1 ? '#eef4ff' : accent2;
+        ctx.beginPath();
+        ctx.arc(nd.px, nd.py, nd.size, 0, Math.PI * 2);
+        ctx.fill();
+        if (nd.layer === 0 && nd.z > 0) {
+          ctx.globalAlpha = alpha * 0.26;
+          ctx.beginPath();
+          ctx.arc(nd.px, nd.py, nd.size * 2.5, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
       ctx.globalAlpha = 1;
 
-      if (readout && now - lastReadout > 120) {
+      if (readout && now - lastReadout > 140) {
         lastReadout = now;
-        const pct = Math.round((total / Math.max(n, 1)) * 100);
-        readout.textContent = `${String(pct).padStart(2, '0')}%`;
+        const deg = Math.round((((rotY * 180) / Math.PI) % 360 + 360) % 360);
+        readout.textContent = `${String(deg).padStart(3, '0')}°`;
       }
     };
 
@@ -186,11 +239,11 @@ export default function SignalField({ readoutId }: { readoutId?: string }) {
 
     readColors();
     resize();
-    if (reduce) draw(performance.now(), true);
+    if (reduce) draw(0);
 
     const ro = new ResizeObserver(() => {
       resize();
-      if (reduce) draw(performance.now(), true);
+      if (reduce) draw(0);
     });
     ro.observe(canvas);
 
@@ -206,16 +259,14 @@ export default function SignalField({ readoutId }: { readoutId?: string }) {
 
     const mo = new MutationObserver(() => {
       readColors();
-      if (reduce) draw(performance.now(), true);
+      if (reduce) draw(0);
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     const onVis = () => (document.hidden ? pause() : play());
     document.addEventListener('visibilitychange', onVis);
     host.addEventListener('pointermove', onMove);
-    host.addEventListener('pointerdown', onMove);
     host.addEventListener('pointerleave', onLeave);
-    host.addEventListener('pointercancel', onLeave);
     play();
 
     return () => {
@@ -225,11 +276,9 @@ export default function SignalField({ readoutId }: { readoutId?: string }) {
       mo.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       host.removeEventListener('pointermove', onMove);
-      host.removeEventListener('pointerdown', onMove);
       host.removeEventListener('pointerleave', onLeave);
-      host.removeEventListener('pointercancel', onLeave);
     };
   }, [readoutId]);
 
-  return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full touch-pan-y" />;
+  return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full" />;
 }

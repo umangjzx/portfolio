@@ -9,11 +9,25 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'Marketing & Sales',
     type: 'work',
     description:
-      'Handling marketing and sales for a family-founded industrial chain & hardware business. Driving customer acquisition, managing sales strategies, and expanding market reach through digital and traditional channels.',
-    impact: '4+ years driving sales growth and customer expansion for the family business.',
+      'Own sales and marketing for our family-run industrial chain and hardware supply business — spanning B2B outreach, account relationships, and digital channels.',
+    impact: '4+ years driving consistent buyer acquisition and market reach.',
     skills: ['Marketing', 'Sales', 'Customer Acquisition', 'Business Development', 'Digital Marketing'],
-    achievements: ['4.5+ years running', 'Customer base expansion', 'Revenue growth through digital marketing'],
+    achievements: ['4+ years active', 'Expanded customer base', 'Digital + offline sales growth'],
     order: 1,
+  },
+  {
+    id: 'hsc-education',
+    title: 'Higher Secondary Certificate (HSC)',
+    date: '2022 – 2023',
+    company: 'SBOA Matric & Higher Secondary School',
+    role: 'Student',
+    type: 'education',
+    description:
+      'Completed higher secondary studies in Coimbatore with a concentration in mathematics and computer science.',
+    impact: 'Graduated with 84% overall.',
+    skills: ['Mathematics', 'Computer Science'],
+    achievements: ['84% overall'],
+    order: 1.5,
   },
   {
     id: 'education-start',
@@ -23,7 +37,7 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'Student',
     type: 'education',
     description:
-      'Began an Integrated M.Sc. in Decision and Computing Sciences, building a foundation across statistics, computing, and applied ML.',
+      'Five-year Integrated M.Sc. blending statistical modelling, optimisation, algorithms, and applied machine learning.',
     impact: 'CGPA 8.18 through the 6th semester.',
     skills: ['Statistics', 'Python', 'Data Structures', 'ML Foundations'],
     achievements: ['CGPA 8.18 (through semester 6)'],
@@ -37,10 +51,10 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'TRF Chair',
     type: 'leadership',
     description:
-      'Led The Rotary Foundation initiatives for the club, coordinating service projects and fundraising efforts over a 1 year 7 month tenure.',
-    impact: 'Drove meaningful community impact through sustained TRF-aligned projects.',
+      'Directed The Rotary Foundation portfolio across service initiatives and fundraising drives throughout a 19-month tenure.',
+    impact: 'Sustained community-service execution aligned with TRF goals.',
     skills: ['Leadership', 'Event Management', 'Fundraising', 'Community Service'],
-    achievements: ['1 yr 7 mos of active service', 'TRF project coordination'],
+    achievements: ['19 months of service', 'TRF project coordination'],
     order: 3,
   },
   {
@@ -51,8 +65,8 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'Membership Coordinator',
     type: 'leadership',
     description:
-      'Managed membership growth and engagement for the tech community, onboarding new members and fostering collaboration.',
-    impact: 'Expanded club membership and strengthened community participation.',
+      'Ran member onboarding, retention, and outreach for CIT’s strategy and tech community.',
+    impact: 'Strengthened active participation across campus events.',
     skills: ['Community Building', 'Outreach', 'Event Coordination'],
     achievements: ['7 months of active coordination'],
     order: 4,
@@ -79,10 +93,10 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'PRO — Head',
     type: 'leadership',
     description:
-      'Led the public relations team for the data science club, managing outreach, event promotion, and brand communications.',
-    impact: 'Grew club visibility and engagement through strategic communications.',
+      'Headed public relations, event publicity, and brand communications for CIT’s data science society.',
+    impact: 'Expanded campus visibility and event turnout over a 13-month term.',
     skills: ['Public Relations', 'Communications', 'Event Marketing', 'Team Management'],
-    achievements: ['1 yr 1 mo as PRO Head', 'Brand strategy & outreach campaigns'],
+    achievements: ['13 months as PRO Head', 'Event outreach & brand campaigns'],
     order: 6,
   },
   {
@@ -93,8 +107,8 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'Data Analytics Intern',
     type: 'work',
     description:
-      'Analyzed real-world business datasets end to end: SQL extraction, cleaning, transformation, and interactive dashboards.',
-    impact: 'Delivered dashboards that turned raw business data into decisions.',
+      'Owned end-to-end analytics on business datasets — SQL extraction, cleaning, transformation, and interactive Power BI reporting.',
+    impact: 'Shipped decision-ready dashboards replacing raw spreadsheet tracking.',
     skills: ['SQL', 'Data Cleaning', 'Power BI', 'Dashboards'],
     achievements: ['Built interactive BI dashboards', 'Owned the full data-to-insight pipeline'],
     order: 7,
@@ -107,8 +121,8 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'Editor Head',
     type: 'leadership',
     description:
-      'Led poster design and editorial content for the Women Empowerment Cell, creating visual communications for events and awareness campaigns.',
-    impact: 'Elevated the cell\'s visual identity and campaign reach.',
+      'Directed editorial copy and visual poster design for campus-wide awareness events and campaigns.',
+    impact: 'Sharpened the cell’s visual identity and campaign reach.',
     skills: ['Poster Design', 'Visual Communication', 'Editorial', 'Team Leadership'],
     achievements: ['10 months as Editor Head', 'Design-led awareness campaigns'],
     order: 8,
@@ -149,8 +163,8 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'Campus Ambassador (Intern)',
     type: 'work',
     description:
-      'Served as Campus Ambassador, driving brand awareness and engagement through targeted programs and ambassador training.',
-    impact: 'Expanded Corizo\'s campus footprint through strategic outreach.',
+      'Led student outreach, promotional campaigns, and campus engagement programs across CIT.',
+    impact: 'Grew Corizo’s campus visibility over a 5-month ambassador term.',
     skills: ['Brand Ambassador', 'Marketing', 'Ambassador Training', 'Outreach'],
     achievements: ['5 months of campus engagement', 'Brand ambassador programs'],
     order: 11,
@@ -177,10 +191,10 @@ export const MILESTONES: TimelineMilestone[] = [
     role: 'Secretary Communication',
     type: 'leadership',
     description:
-      'Managing all internal and external communications for the Rotaract Club, coordinating events, and maintaining stakeholder relationships.',
-    impact: 'Streamlined club communications and strengthened member engagement.',
+      'Run internal and external communications, event publicity, social channels, and stakeholder coordination for the club.',
+    impact: 'Keeps operations aligned across service drives and member teams.',
     skills: ['Communication Strategy', 'Stakeholder Management', 'Event Coordination', 'Leadership'],
-    achievements: ['Current role — active leadership', 'Full-time club operations'],
+    achievements: ['Current leadership role', 'Communications & publicity lead'],
     order: 13,
   },
   {
@@ -199,17 +213,17 @@ export const MILESTONES: TimelineMilestone[] = [
   },
   {
     id: 'profitstory-intern',
-    title: 'AI/ML Intern — Melody Wings (nonprofit tutoring platform)',
+    title: 'AI/ML Intern — Melody Wings',
     date: 'May 2026 – Nov 2026',
     company: 'ProfitStory.ai',
     role: 'AI/ML Intern',
     type: 'work',
     description:
-      'Built backend features for Melody Wings, a nonprofit tutoring platform (web + Android), with FastAPI, MongoDB and Next.js, shipped to Google Cloud Run through a GitHub Actions + Cloud Build pipeline. Merged a standalone AI audio-safety service into the main backend as a scalable Cloud Run worker and exposed 24 secured admin APIs backed by 68 tests.',
+      'Engineered backend and AI safety systems for Melody Wings, a nonprofit tutoring platform (web + Android), using FastAPI, MongoDB, and Next.js on Google Cloud Run. Consolidated a standalone audio-safety service into a Cloud Run worker (Cloud Tasks, Cloud Storage), migrated vector search to MongoDB, shipped 24 secured admin APIs (68 tests), and fixed a production Stripe checkout regression.',
     impact:
-      'Raised safety-detection recall from 40% to 100% at 0% false positives on a 130-scenario evaluation harness, and cut analysis of a 100k-word transcript from 7.5 s to 1.3 s. Response caching removed 70% of database queries on reference endpoints.',
+      'Lifted safety-detection recall from 40% to 100% (0% false positives) on a 130-scenario eval harness, cut 100k-word transcript analysis from 7.5 s to 1.3 s, removed 70% of DB queries via caching, and freed ~100 MB by retiring Redis.',
     skills: ['FastAPI', 'MongoDB', 'Google Cloud Run', 'Whisper', 'Gemini API', 'pytest', 'CI/CD'],
-    achievements: ['Recall 40% → 100%, 0% false positives', '3,000+ test pytest suite (RBAC, JWT, PII encryption)', 'Fixed a production Stripe checkout failure'],
+    achievements: ['Recall 40% → 100% (0% FP)', '3,000+ pytest tests (RBAC, JWT, PII)', '100k words: 7.5 s → 1.3 s'],
     order: 15,
   },
 ];
