@@ -799,7 +799,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     accent: ['#4b45c9', '#38bdf8'],
     description:
-      'A PyBullet quadrotor that looks for victims in a 100 m arena, with PPO policies, a multi-drone WebSocket server and a React dashboard. Started as a hackathon team project; I rebuilt the evaluation, the config and the tests.',
+      'A PyBullet quadrotor that looks for victims in a 100 m arena, with PPO policies, a multi-drone WebSocket server and a React dashboard. I wrote the evaluation against baselines, the environment-based config and the tests.',
     problem:
       'The trained policies were shown without any baseline, so nobody knew whether they searched better than a trivial strategy.',
     solution:
@@ -835,7 +835,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     accent: ['#625fbf', '#10B981'],
     description:
-      'Controls the desktop with hand gestures (MediaPipe landmarks and a random forest), voice commands and an optional local LLM agent, through a FastAPI control panel. Started as a hackathon team project; I evaluated the model, hardened the app and ported it from Flask to FastAPI.',
+      'Controls the desktop with hand gestures (MediaPipe landmarks and a random forest), voice commands and an optional local LLM agent, through a FastAPI control panel. I evaluated the model, hardened the app and ported it from Flask to FastAPI.',
     problem:
       'The gesture model reported 99.8% on its own training data, fired a key press on nearly every video frame, and the control panel and agent accepted unvalidated input.',
     solution:
@@ -871,7 +871,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     accent: ['#4b45c9', '#F59E0B'],
     description:
-      'Organizations post interviews, candidates answer in a proctored session, and an LLM scores the answers. Django REST backend, React front end. Started as a hackathon team project; I fixed its authorization, moved the AI and upload keys server-side and added tests.',
+      'Organizations post interviews, candidates answer in a proctored session, and an LLM scores the answers. Django REST backend, React front end. I fixed its authorization, moved the AI and upload keys server-side and added tests.',
     problem:
       'LLM and Pinata keys were bundled into the public front end, many endpoints had no ownership checks, answers were visible to anyone, and a failed evaluation silently stored a score of 5.',
     solution:
