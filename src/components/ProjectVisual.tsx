@@ -318,6 +318,14 @@ const Dsa = () => (
   <Flow label="Result plus frames" note="430 tests" steps={['Pure function: input in, result out', 'Frames explain each step', 'Tests compare result to a reference', 'UI only draws frames']} foot="59 algorithms, one registry" />
 );
 
+const Mlops = () => (
+  <Compare label="Accuracy through a simulated scanner swap" note="114 held-out patients" foot="AUC stayed at 0.989 the whole time: only the threshold broke. Drift is simulated."
+    groups={[
+      { label: 'Old model: clean vs shifted traffic', a: ['Shifted', 57.9], b: ['Clean', 93.0], max: 100, unit: '%' },
+      { label: 'Shifted traffic: old vs retrained', a: ['Old model', 57.9], b: ['Retrained', 91.2], max: 100, unit: '%' },
+    ]} />
+);
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
   'melody-wings': MelodyWings,
   'sentinel-soc': Sentinel,
@@ -339,6 +347,7 @@ const VISUALS: Record<string, () => React.JSX.Element> = {
   goalwise: Goal,
   migrantvoice: Migrant,
   'sign-language': Sign,
+  'mlops-lifecycle': Mlops,
   'dsa-visualizer': Dsa,
 };
 
