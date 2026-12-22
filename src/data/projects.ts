@@ -730,6 +730,37 @@ export const PROJECTS: Project[] = [
     screenshots: [],
   },
   {
+    id: 'mlops-lifecycle',
+    title: 'Model Lifecycle (MLOps)',
+    tagline: 'Train, register, serve, monitor and retrain, with a measured drift detector',
+    category: 'MLOps',
+    year: '2026',
+    accent: ['#3f3d8c', '#22c55e'],
+    description:
+      'A complete loop around one model: MLflow tracking and registry, a promotion gate, a FastAPI service that logs every request, PSI and KS drift detection, and an automatic retrain that the gate must approve.',
+    problem:
+      'Most portfolio models stop at a notebook. Production needs versioning, a rule for replacing a model, and a way to notice when the world has changed.',
+    solution:
+      'A new model becomes champion only if it beats the current one on the same, current validation data. Logged traffic is compared with the training data; when enough features drift the loop retrains on recent labelled rows and lets the gate decide.',
+    architecture: [
+      'MLflow (SQLite) tracking and registry with a champion alias',
+      'FastAPI /predict (validated, logged), /drift, /model, /reload',
+      'PSI + KS drift rule, evaluated over 200 trials per severity',
+      'Dockerfile, CI (lint, 19 tests, demo, container health check)',
+    ],
+    impact: 'In a simulated scanner swap the live model dropped from 93% to 58% accuracy while its AUC stayed at 0.989. The drift check flagged it, the retrain recovered 91% accuracy, and a later quiet period triggered nothing.',
+    metrics: [
+      { label: 'Accuracy: before / shifted / retrained', value: '93% / 58% / 91%' },
+      { label: 'False alarms (200 trials)', value: '0%' },
+      { label: 'Tests', value: '19' },
+    ],
+    lessons: ['AUC can hide a broken threshold: watch the inputs, not just the score.', 'The detector misses a +15% shift that already costs about 5 accuracy points, so the threshold is a trade-off to state, not hide.'],
+    techStack: ['Python', 'MLflow', 'scikit-learn', 'FastAPI', 'Docker', 'pytest', 'GitHub Actions'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/mlops-model-lifecycle',
+    screenshots: [],
+  },
+  {
     id: 'bias-detection',
     title: 'Bias Detection in Text',
     tagline: 'Explainable bias classifier with a verified rewrite agent',
