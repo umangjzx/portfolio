@@ -307,6 +307,17 @@ const Migrant = () => (
     ]} />
 );
 
+const Sign = () => (
+  <Compare label="Held-out letter accuracy" note="1,275 unseen images" foot="Chance is 3.8%. Single hand, one letter at a time."
+    groups={[
+      { label: 'Landmark MLP vs logistic', a: ['Logistic', 66.5], b: ['MLP', 95.4], max: 100, unit: '%' },
+      { label: 'Landmark MLP vs kNN', a: ['kNN', 79.7], b: ['MLP', 95.4], max: 100, unit: '%' },
+    ]} />
+);
+const Dsa = () => (
+  <Flow label="Result plus frames" note="430 tests" steps={['Pure function: input in, result out', 'Frames explain each step', 'Tests compare result to a reference', 'UI only draws frames']} foot="59 algorithms, one registry" />
+);
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
   'melody-wings': MelodyWings,
   'sentinel-soc': Sentinel,
@@ -327,6 +338,8 @@ const VISUALS: Record<string, () => React.JSX.Element> = {
   mittimate: Mitti,
   goalwise: Goal,
   migrantvoice: Migrant,
+  'sign-language': Sign,
+  'dsa-visualizer': Dsa,
 };
 
 
