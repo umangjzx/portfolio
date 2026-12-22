@@ -274,12 +274,12 @@ const Drowsy = () => (
   <Flow label="Post-drive analytics" note="13 tests" steps={['Per-frame EAR / MAR log (opt-in)', 'PERCLOS and microsleep events', 'Fatigue score and trend', 'Coach brief that keeps the pull-over call']} foot="Heuristics are unvalidated on real drivers" />
 );
 const Crime = () => (
-  <Compare label="Next-year forecast check" note="Synthetic data" foot="Leaky target-from-inputs model scored R² 0.998 on the same data"
-    groups={[{ label: 'Error (MAPE)', a: ['3-yr mean', 12.1], b: ['Model', 12.6], max: 15, unit: '%', lowerIsBetter: true }]} />
+  <Compare label="Next-year forecast check" note="Real NCRB, 33 states, 2018-23" foot="Tamil Nadu recorded 5.3x its 2019 total in 2020; the cause is not yet confirmed. State totals, not districts."
+    groups={[{ label: 'Error (MAPE)', a: ['Same as last year', 14.7], b: ['Gradient boosting', 16.6], max: 20, unit: '%', lowerIsBetter: true }]} />
 );
 const Traffic = () => (
-  <Compare label="Original model vs doing nothing" note="12,316 accidents" foot="The original forest caught 0% of fatal accidents"
-    groups={[{ label: 'Accuracy', a: ['Always "Slight"', 84.6], b: ['Random Forest', 83.8], max: 100, unit: '%' }]} />
+  <Compare label="Fatal share of accidents" note="Official 2024 vs the bundled file" foot="Official figure is police-recorded Tamil Nadu accidents. The file probably is not Indian data (not traced); the original forest also caught 0% of its fatal accidents."
+    groups={[{ label: 'Fatal accidents, % of all', a: ['Bundled spreadsheet', 1.3], b: ['Tamil Nadu official', 26.1], max: 30, unit: '%' }]} />
 );
 const AmazonAds = () => (
   <Compare label="Negate only what is proven" note="Synthetic · 5 seeds" foot="Old rule: spend with zero orders. New rule needs enough clicks."
