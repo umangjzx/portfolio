@@ -106,11 +106,11 @@ export const PROJECTS: Project[] = [
     id: 'coalmind',
     title: 'CoalMind AI',
     tagline: 'Auditable document intelligence for Coal India',
-    category: 'GenAI · Smart India Hackathon 2026',
+    category: 'GenAI / Document Intelligence',
     year: '2026',
     featured: true,
     description:
-      'Turns decades of scanned and digital mining documents into a cited, auditable knowledge base for CMPDI and Coal India. Built for Smart India Hackathon 2026 (problem SIH 26023, Ministry of Coal).',
+      'Turns decades of scanned and digital mining documents into a cited, auditable knowledge base for CMPDI and Coal India. Built for CMPDI and Coal India (Ministry of Coal).',
     problem:
       'When the Ministry of Coal or Parliament asks a question, officers dig by hand through scanned PDFs, production registers and correspondence: slow, inconsistent, and dependent on who knows where the data lives.',
     solution:
@@ -124,7 +124,6 @@ export const PROJECTS: Project[] = [
     impact:
       'Every figure in an answer or report links back to its source page, and low-confidence values block a report from being finalised until a person verifies them.',
     metrics: [
-      { label: 'Problem statement', value: 'SIH 26023' },
       { label: 'User roles', value: '5' },
       { label: 'pytest tests', value: '~80' },
     ],
@@ -189,11 +188,11 @@ export const PROJECTS: Project[] = [
     id: 'harvestiq',
     title: 'HarvestIQ',
     tagline: 'Explainable mandi price discovery and market linkage for farmers',
-    category: 'AgriTech · Smart India Hackathon 2026',
+    category: 'AgriTech',
     year: '2026',
     accent: ['#10B981', '#4b45c9'],
     description:
-      'Market-linkage platform for smallholder farmers and FPOs (SIH 2026, PS 26132). It turns government mandi prices into 7/30/90-day trends, a nearest-market comparison and a sell-now-vs-wait call that shows every number behind it, in English, Hindi and Marathi.',
+      'Market-linkage platform for smallholder farmers and FPOs. It turns government mandi prices into 7/30/90-day trends, a nearest-market comparison and a sell-now-vs-wait call that shows every number behind it, in English, Hindi and Marathi.',
     problem:
       'Farmers sell without knowing local price trends, MSP, transport cost or which market pays best, and most advice tools are black boxes they cannot check.',
     solution:
@@ -220,7 +219,7 @@ export const PROJECTS: Project[] = [
     id: 'mittimate',
     title: 'MittiMate',
     tagline: 'Satellite crop-stress detection and an intercropping advisor',
-    category: 'AgriTech · Smart India Hackathon 2026',
+    category: 'AgriTech',
     year: '2026',
     accent: ['#1a5f3f', '#aeade2'],
     description:
@@ -643,7 +642,7 @@ export const PROJECTS: Project[] = [
     id: 'vayucast',
     title: 'VayuCast',
     tagline: '72-hour probabilistic AQI forecast for Delhi NCR',
-    category: 'Applied ML · Smart India Hackathon 2026',
+    category: 'Applied ML',
     year: '2026',
     accent: ['#3f3d8c', '#38bdf8'],
     description:
