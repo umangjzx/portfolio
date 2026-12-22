@@ -824,7 +824,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['Python', 'PyBullet', 'Stable-Baselines3', 'PyTorch', 'WebSockets', 'React', 'pytest'],
     thumbnailUrl: '',
-    githubUrl: '',
+    githubUrl: 'https://github.com/umangjzx/SkySweep',
     screenshots: [],
   },
   {
@@ -860,7 +860,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['Python', 'MediaPipe', 'scikit-learn', 'FastAPI', 'OpenCV', 'pytest'],
     thumbnailUrl: '',
-    githubUrl: '',
+    githubUrl: 'https://github.com/umangjzx/HandsFree',
     screenshots: [],
   },
   {
@@ -896,7 +896,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ['Django REST', 'React', 'Vite', 'LangChain', 'OpenRouter / Groq', 'Pinata', 'pytest'],
     thumbnailUrl: '',
-    githubUrl: '',
+    githubUrl: 'https://github.com/umangjzx/InterviewIQ',
     screenshots: [],
   },
   {
