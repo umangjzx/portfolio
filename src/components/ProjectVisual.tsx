@@ -326,6 +326,14 @@ const Mlops = () => (
     ]} />
 );
 
+const Rag = () => (
+  <Compare label="Unanswerable questions" note="10 test questions" foot="Refusal threshold was tuned on dev, where it refused all 10; on test it refused 6. Extractive answerer, no live LLM."
+    groups={[
+      { label: 'Answered anyway (hallucinated)', hint: 'lower is better', a: ['With refusal', 40], b: ['Never refuse', 100], max: 100, unit: '%' },
+      { label: 'Refused correctly', a: ['Dev (tuned on)', 100], b: ['Test', 60], max: 100, unit: '%' },
+    ]} />
+);
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
   'melody-wings': MelodyWings,
   'sentinel-soc': Sentinel,
@@ -348,6 +356,7 @@ const VISUALS: Record<string, () => React.JSX.Element> = {
   migrantvoice: Migrant,
   'sign-language': Sign,
   'mlops-lifecycle': Mlops,
+  'rag-eval-harness': Rag,
   'dsa-visualizer': Dsa,
 };
 
