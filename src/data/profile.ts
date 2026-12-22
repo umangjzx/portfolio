@@ -31,7 +31,7 @@ export const STORY = {
   },
   now: {
     title: 'Where I’m going',
-    body: 'Six months of production work at ProfitStory.ai pulled me toward the part of ML that happens after the notebook: LLM engineering, RAG, evaluation, automation and MLOps. Shipping a Cloud Run worker, writing the 130-scenario harness that exposed eight scoring defects, keeping a 3,000-test suite green. Since then I have been building agents that cite their evidence and wait for a human to approve: a security-alert analyst, a supply-chain copilot, and CoalMind for Smart India Hackathon 2026.',
+    body: 'Six months of production work at ProfitStory.ai pulled me toward the part of ML that happens after the notebook: LLM engineering, RAG, evaluation, automation and MLOps. Shipping a Cloud Run worker, writing the 130-scenario harness that exposed eight scoring defects, keeping a 3,000-test suite green. Since then I have been building agents that cite their evidence and wait for a human to approve: a security-alert analyst, a supply-chain copilot, and CoalMind, document intelligence for Coal India.',
   },
   strengths: {
     title: 'How I work',
