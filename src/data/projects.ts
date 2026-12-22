@@ -792,6 +792,114 @@ export const PROJECTS: Project[] = [
     screenshots: [],
   },
   {
+    id: 'skysweep',
+    title: 'SkySweep',
+    tagline: 'Search-and-rescue drone simulation, measured against a plain sweep',
+    category: 'Reinforcement Learning / Robotics',
+    year: '2026',
+    accent: ['#4b45c9', '#38bdf8'],
+    description:
+      'A PyBullet quadrotor that looks for victims in a 100 m arena, with PPO policies, a multi-drone WebSocket server and a React dashboard. Started as a hackathon team project; I rebuilt the evaluation, the config and the tests.',
+    problem:
+      'The trained policies were shown without any baseline, so nobody knew whether they searched better than a trivial strategy.',
+    solution:
+      'Wrote a seeded evaluation (20 worlds x 3000 steps) comparing stationary, random, lawnmower-sweep and trained policies with bootstrap intervals. Fixed victim placement that kept every victim within 10 m of the start, moved hard-coded mail credentials to environment variables, and added tests.',
+    architecture: [
+      'PyBullet SearchDroneEnv (gym) with PPO checkpoints from stable-baselines3',
+      'Evaluation harness: seeded worlds, baselines, bootstrap confidence intervals',
+      'Multi-drone WebSocket server and a React dashboard',
+      'Alert email configured only through environment variables, 9 pytest tests',
+    ],
+    impact:
+      'A simple lawnmower sweep finds about 96% of victims; the best trained policy finds about 43%, below a random walk (56%). All checkpoints also leave the arena in every episode, which points to a misaligned reward rather than a tuning problem.',
+    metrics: [
+      { label: 'Lawnmower sweep, victims found', value: '96%' },
+      { label: 'Best PPO policy, victims found', value: '43%' },
+      { label: 'Random walk, victims found', value: '56%' },
+      { label: 'Tests', value: '9' },
+    ],
+    lessons: [
+      'Always run the trivial baseline first: here it beat the learned policy by a wide margin.',
+      'A reward that pays for visiting cells every step teaches drifting, not searching.',
+    ],
+    techStack: ['Python', 'PyBullet', 'Stable-Baselines3', 'PyTorch', 'WebSockets', 'React', 'pytest'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/SkySweep',
+    screenshots: [],
+  },
+  {
+    id: 'handsfree',
+    title: 'HandsFree',
+    tagline: 'Gesture and voice desktop control that survives a moved hand',
+    category: 'Computer Vision / HCI',
+    year: '2026',
+    accent: ['#625fbf', '#10B981'],
+    description:
+      'Controls the desktop with hand gestures (MediaPipe landmarks and a random forest), voice commands and an optional local LLM agent, through a FastAPI control panel. Started as a hackathon team project; I evaluated the model, hardened the app and ported it from Flask to FastAPI.',
+    problem:
+      'The gesture model reported 99.8% on its own training data, fired a key press on nearly every video frame, and the control panel and agent accepted unvalidated input.',
+    solution:
+      'Measured with time-blocked cross-validation because frames in a recording are near-duplicates, found the model collapses when the hand sits elsewhere in the frame, and retrained on wrist-centred, scale-normalised landmarks. Added a debounce so an action needs consecutive confident frames, fixed a mislabelled class, validated every route and agent tool, and wrote tests.',
+    architecture: [
+      'MediaPipe hand landmarks to a normalised-feature random forest',
+      'Decider: 4 consecutive confident frames, cooldown per gesture, "none" never acts',
+      'FastAPI panel bound to loopback, rejecting cross-site and non-local Host requests',
+      'Desktop agent with allow-listed commands and confirmation for risky tools, 70 pytest tests',
+    ],
+    impact:
+      'Held-out accuracy is about 92%, against a 21% majority baseline. A small shift of the hand drops the original model to 40%, while the retrained one keeps 92%. One person and one session of data, so other users may see less.',
+    metrics: [
+      { label: 'Held-out accuracy (blocked CV)', value: '92%' },
+      { label: 'Original model, hand shifted', value: '40%' },
+      { label: 'Retrained model, hand shifted', value: '92%' },
+      { label: 'Tests', value: '70' },
+    ],
+    lessons: [
+      'Random cross-validation scored 99% on frames from one recording: split by time instead.',
+      'Check the labels: 78 of 80 undo samples carried the label none.',
+    ],
+    techStack: ['Python', 'MediaPipe', 'scikit-learn', 'FastAPI', 'OpenCV', 'pytest'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/HandsFree',
+    screenshots: [],
+  },
+  {
+    id: 'interviewiq',
+    title: 'InterviewIQ',
+    tagline: 'AI interview platform where the browser never sees an API key',
+    category: 'GenAI / Full-stack',
+    year: '2026',
+    accent: ['#4b45c9', '#F59E0B'],
+    description:
+      'Organizations post interviews, candidates answer in a proctored session, and an LLM scores the answers. Django REST backend, React front end. Started as a hackathon team project; I fixed its authorization, moved the AI and upload keys server-side and added tests.',
+    problem:
+      'LLM and Pinata keys were bundled into the public front end, many endpoints had no ownership checks, answers were visible to anyone, and a failed evaluation silently stored a score of 5.',
+    solution:
+      'Added a token-authenticated, rate-limited backend proxy for LLM calls and uploads, per-view ownership checks, an allow-list for resume URLs, and a provider layer (Groq or OpenRouter free models with fallback). A failed evaluation now stores "unavailable" instead of a made-up score.',
+    architecture: [
+      'React client calls /api/ai/complete and /api/ai/upload; keys stay on the server',
+      'DRF token auth, per-view ownership checks, throttles, prompt and upload size caps',
+      'LLM provider layer with free-model fallback; evaluator rejects out-of-range scores',
+      'Settings fail closed (no wildcard CORS or hosts, secret required), 26 tests',
+    ],
+    impact:
+      'A key-scan of the production bundle found none of the secrets. The evaluator scored a correct TCP/UDP answer 9.0 and nonsense or prompt-injection answers 1.0 to 1.5 in a small live check (8 calls, a sanity check rather than a benchmark).',
+    metrics: [
+      { label: 'Tests', value: '26' },
+      { label: 'Keys in the public bundle', value: '0' },
+      { label: 'Correct answer score (live check)', value: '9.0' },
+      { label: 'Injection answers score', value: '1.0-1.5' },
+    ],
+    lessons: [
+      'Vite inlines every VITE_ variable into the public bundle: secrets belong behind a backend.',
+      'Do not substitute a default score when the evaluator fails; say it is unavailable.',
+    ],
+    techStack: ['Django REST', 'React', 'Vite', 'LangChain', 'OpenRouter / Groq', 'Pinata', 'pytest'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/InterviewIQ',
+    screenshots: [],
+  },
+  {
     id: 'bias-detection',
     title: 'Bias Detection in Text',
     tagline: 'Explainable bias classifier with a verified rewrite agent',
