@@ -334,6 +334,26 @@ const Rag = () => (
     ]} />
 );
 
+const SkySweep = () => (
+  <Compare label="Victims found per episode" note="20 seeded worlds" foot="Mean fraction of victims found in 3000 steps. The trained policy also leaves the arena in every episode. Simulation only."
+    groups={[
+      { label: 'Trained PPO vs lawnmower sweep', a: ['Trained PPO', 43], b: ['Lawnmower', 96], max: 100, unit: '%' },
+      { label: 'Trained PPO vs random walk', a: ['Trained PPO', 43], b: ['Random', 56], max: 100, unit: '%' },
+    ]} />
+);
+
+const HandsFree = () => (
+  <Compare label="Gesture accuracy" note="Time-blocked CV" foot="One person, one recording session, 654 samples, 8 classes. Chance by majority class is 21%."
+    groups={[
+      { label: 'Hand shifted in the frame', a: ['Original', 40], b: ['Retrained', 92], max: 100, unit: '%' },
+      { label: 'Held-out accuracy', a: ['Majority', 21], b: ['Retrained', 92], max: 100, unit: '%' },
+    ]} />
+);
+
+const InterviewIQ = () => (
+  <Flow label="Where the keys live" note="26 tests" steps={['Browser sends only the prompt or file', 'Django checks token, rate limit and size', 'Server holds the LLM and Pinata keys', 'Evaluator output is validated; a failure is stored as unavailable']} foot="Bundle scan found none of the secrets. Live scoring was a small sanity check, not a benchmark." />
+);
+
 const VISUALS: Record<string, () => React.JSX.Element> = {
   'melody-wings': MelodyWings,
   'sentinel-soc': Sentinel,
@@ -357,6 +377,9 @@ const VISUALS: Record<string, () => React.JSX.Element> = {
   'sign-language': Sign,
   'mlops-lifecycle': Mlops,
   'rag-eval-harness': Rag,
+  skysweep: SkySweep,
+  handsfree: HandsFree,
+  interviewiq: InterviewIQ,
   'dsa-visualizer': Dsa,
 };
 
