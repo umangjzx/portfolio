@@ -761,6 +761,37 @@ export const PROJECTS: Project[] = [
     screenshots: [],
   },
   {
+    id: 'rag-eval-harness',
+    title: 'RAG Evaluation Harness',
+    tagline: 'Question answering that refuses, cites verbatim, and measures itself',
+    category: 'GenAI / Evaluation',
+    year: '2026',
+    accent: ['#625fbf', '#38bdf8'],
+    description:
+      'Question answering over 25 project READMEs with BM25, TF-IDF and fusion retrievers written from scratch, refusal when the question is not covered, and a citation check that rejects any quote not found word for word in its source.',
+    problem:
+      'RAG demos usually show good answers and never say how often they are wrong, or whether they refuse when they should.',
+    solution:
+      'Wrote 70 questions (20 deliberately unanswerable) with every gold string checked against the corpus, split them into dev and test, tuned the refusal threshold on dev only, and report test results with 95% confidence intervals. An optional LLM path goes through the same quote verification.',
+    architecture: [
+      'Markdown chunker, then BM25 / TF-IDF / reciprocal-rank-fusion retrievers',
+      'IDF-weighted coverage score drives refusal',
+      'Extractive answerer, plus a stub-tested LLM answerer with verbatim-quote verification',
+      'Dev/test protocol, Wilson intervals, FastAPI /ask, CI that checks the results reproduce',
+    ],
+    impact: 'The right chunk is in the top 5 for 82% of answerable questions and every returned quote is verbatim. Refusal cuts hallucinated answers on unanswerable questions from 100% to 40% on test. The threshold overfit dev (100% refused there, 60% on test) and the extractive reader gets only 32% of answers right, both reported in the README.',
+    metrics: [
+      { label: 'Right chunk in top 5', value: '82%' },
+      { label: 'Unanswerable refused (test)', value: '60%' },
+      { label: 'Quotes verbatim in source', value: '100%' },
+    ],
+    lessons: ['A threshold tuned on 10 questions did not carry over: keep a test split.', 'A fix that helped dev (document-name boost) hurt test, so the shipped default is not the best retriever.', 'The LLM path has only been run against a stub, never a live model.'],
+    techStack: ['Python', 'BM25', 'FastAPI', 'pytest', 'GitHub Actions', 'LLM tool-agnostic (OpenAI-compatible)'],
+    thumbnailUrl: '',
+    githubUrl: 'https://github.com/umangjzx/rag-eval-harness',
+    screenshots: [],
+  },
+  {
     id: 'bias-detection',
     title: 'Bias Detection in Text',
     tagline: 'Explainable bias classifier with a verified rewrite agent',
