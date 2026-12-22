@@ -848,24 +848,24 @@ export const PROJECTS: Project[] = [
     problem:
       'The trained policies were shown without any baseline, so nobody knew whether they searched better than a trivial strategy.',
     solution:
-      'Wrote a seeded evaluation (20 worlds x 3000 steps) comparing stationary, random, lawnmower-sweep and trained policies with bootstrap intervals. Fixed victim placement that kept every victim within 10 m of the start, moved hard-coded mail credentials to environment variables, and added tests.',
+      'Wrote a seeded evaluation (20 worlds x 3000 steps) comparing stationary, random, lawnmower-sweep and trained policies with bootstrap intervals. Retrained with a corrected reward. Fixed victim placement that kept every victim within 10 m of the start, moved hard-coded mail credentials to environment variables, and added tests.',
     architecture: [
       'PyBullet SearchDroneEnv (gym) with PPO checkpoints from stable-baselines3',
       'Evaluation harness: seeded worlds, baselines, bootstrap confidence intervals',
       'Multi-drone WebSocket server and a React dashboard',
-      'Alert email configured only through environment variables, 9 pytest tests',
+      'Alert email configured only through environment variables, 12 pytest tests',
     ],
     impact:
-      'A simple lawnmower sweep finds about 96% of victims; the best trained policy finds about 43%, below a random walk (56%). All checkpoints also leave the arena in every episode, which points to a misaligned reward rather than a tuning problem.',
+      'A simple lawnmower sweep still wins: across the whole arena it finds 50% of victims, against 26% for the retrained policy and 6% for the original one. Near the start the figures are 96%, 47% and 43%, with a random walk at 56%. Fixing the reward helped, but every policy still flies out of the arena.',
     metrics: [
-      { label: 'Lawnmower sweep, victims found', value: '96%' },
-      { label: 'Best PPO policy, victims found', value: '43%' },
-      { label: 'Random walk, victims found', value: '56%' },
-      { label: 'Tests', value: '9' },
+      { label: 'Lawnmower sweep, across arena', value: '50%' },
+      { label: 'Retrained PPO, across arena', value: '26%' },
+      { label: 'Original PPO, across arena', value: '6%' },
+      { label: 'Tests', value: '12' },
     ],
     lessons: [
       'Always run the trivial baseline first: here it beat the learned policy by a wide margin.',
-      'A reward that pays for visiting cells every step teaches drifting, not searching.',
+      'A better reward helped, but penalising the boundary was not enough to keep the drone inside it.',
     ],
     techStack: ['Python', 'PyBullet', 'Stable-Baselines3', 'PyTorch', 'WebSockets', 'React', 'pytest'],
     thumbnailUrl: '',
